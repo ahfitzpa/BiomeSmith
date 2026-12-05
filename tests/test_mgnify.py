@@ -1,0 +1,109 @@
+"""Offline unit tests for MGnify v2 DNA/RNA study and ENA run discovery."""
+
+from pathlib import Path
+import tempfile
+import unittest
+
+import httpx
+
+from biomesmith.drafter.mgnify import (
+    fetch_ena_runs_for_study,
+    fetch_filtered_studies,
+    resolve_biome_lineage,
+    write_studies_tsv,
+)
+
+
+class TestMGnifyExplorer(unittest.TestCase):
+    def test_resolve_biome_lineage_preset_and_explicit(self) -> None:
+        self.assertEqual(resolve_biome_lineage("wastewater"), "root:Engineered:Wastewater")
+        with self.assertRaises(ValueError):
+            resolve_biome_lineage("unknown_planet")
+
+    def test_filters_strictly_by_dna_or_rna_and_excludes_amplicon(self) -> None:
+        studies_payload = {
+            "count": 3,
+            "items": [
+                {
+                    "accession": "MGYS1",
+                    "title": "Wastewater DNA shotgun",
+                    "ena_accessions": ["PRJEB1"],
+                    "biome": {"lineage": "root:Engineered:Wastewater"},
+                },
+                {
+                    "accession": "MGYS2",
+                    "title": "Wastewater RNA metatranscriptome",
+                    "ena_accessions": ["PRJEB2"],
+                    "biome": {"lineage": "root:Engineered:Wastewater"},
+                },
+                {
+                    "accession": "MGYS3",
+                    "title": "Wastewater 16S",
+                    "ena_accessions": ["PRJEB3"],
+                    "biome": {"lineage": "root:Engineered:Wastewater"},
+                },
+            ],
+        }
+        analyses = {
+            "MGYS1": {"items": [{"experiment_type": "Metagenomic"}]},
+            "MGYS2": {"items": [{"experiment_type": "Metatranscriptomic"}]},
+            "MGYS3": {"items": [{"experiment_type": "Amplicon"}]},
+        }
+
+        def mock_handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path.endswith("/studies/"):
+                return httpx.Response(200, json=studies_payload)
+            for acc, payload in analyses.items():
+                if f"/studies/{acc}/analyses/" in request.url.path:
+                    return httpx.Response(200, json=payload)
+            return httpx.Response(404)
+
+        with httpx.Client(transport=httpx.MockTransport(mock_handler)) as client:
+            _, dna_studies = fetch_filtered_studies(client, "root:Engineered:Wastewater", molecule_type="dna")
+            _, rna_studies = fetch_filtered_studies(client, "root:Engineered:Wastewater", molecule_type="rna")
+
+        self.assertEqual([s["accession"] for s in dna_studies], ["MGYS1"])
+        self.assertEqual([s["accession"] for s in rna_studies], ["MGYS2"])
+
+    def test_fetch_ena_runs_filters_amplicon_and_shallow_runs(self) -> None:
+        ena_tsv = (
+            "run_accession\tlibrary_source\tlibrary_strategy\tinstrument_platform\tread_count\n"
+            "ERR1\tMETAGENOMIC\tWGS\tILLUMINA\t1500000\n"
+            "ERR2\tMETAGENOMIC\tAMPLICON\tILLUMINA\t900000\n"
+            "ERR3\tMETAGENOMIC\tWGS\tILLUMINA\t5000\n"
+        )
+
+        def mock_handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, text=ena_tsv)
+
+        study = {
+            "accession": "MGYS1",
+            "ena_accessions": ["PRJEB1"],
+            "biome": {"lineage": "root:Engineered:Wastewater"},
+        }
+        with httpx.Client(transport=httpx.MockTransport(mock_handler)) as client:
+            runs = fetch_ena_runs_for_study(client, study, molecule_type="dna", min_reads=250_000)
+
+        self.assertEqual([r["run_accession"] for r in runs], ["ERR1"])
+        self.assertEqual(runs[0]["read_count"], "1500000")
+
+    def test_write_studies_tsv(self) -> None:
+        study = {
+            "accession": "MGYS1",
+            "ena_accessions": ["PRJEB1"],
+            "molecule_type": "dna",
+            "experiment_types": ["metagenomic"],
+            "biome": {"lineage": "root:Engineered:Wastewater"},
+            "updated_at": "2026-10-30",
+            "title": "Clean\ttitle\nline",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out = Path(tmpdir) / "studies.tsv"
+            write_studies_tsv([study], out)
+            lines = out.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lines), 2)
+            self.assertIn("Clean title line", lines[1])
+
+
+if __name__ == "__main__":
+    unittest.main()
