@@ -1,0 +1,225 @@
+# Example BiomeSmith Recipe: Municipal Wastewater Influent (Composite)
+# Demonstrates a multi-kingdom environmental matrix with bacteria, phages,
+# plant indicator viruses, trace human enteric RNA viruses, and background DNA/RNA.
+
+schema_version: "0.1"
+
+metadata:
+  name: "municipal_wastewater_influent_baseline"
+  description: >
+    Composite raw municipal wastewater influent combining dominant sewer and faecal
+    bacterial taxa, abundant dsDNA bacteriophages (crAssphage), plant dietary
+    indicator virus (PMMoV), human/dietary background and low-abundance
+    human enteric RNA virus spike-ins.
+  created_by: "curated_starter"
+  draft_mode: "manual"
+
+biome:
+  label: "Municipal wastewater influent"
+  envo_id: "ENVO:00002001"
+  mgnify_lineage: "root:Engineered:Wastewater"
+  sample_matrix: "liquid_composite_24h"
+  notes: "Typical temperate urban WWTP influent prior to primary sedimentation."
+
+# Target nucleic acid fractions in the simulated sample BEFORE library-prep bias
+kingdom_fractions:
+  bacteria: 0.78
+  archaea: 0.02
+  viruses: 0.05
+  host_or_eukaryote: 0.15
+
+taxa:
+  # --- Dominant sewer and faecal bacteria ---
+  - name: "Arcobacter cryaerophilus"
+    taxid: 28198
+    rank: "species"
+    kingdom: "bacteria"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.18
+    abundance_range: [0.05, 0.30]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MiDAS_4"
+        assay_type: "16s_amplicon"
+        note: "Frequently among the most abundant influent genera in global WWTP surveys."
+
+  - name: "Acinetobacter johnsonii"
+    taxid: 40214
+    rank: "species"
+    kingdom: "bacteria"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.14
+    abundance_range: [0.04, 0.25]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MiDAS_4"
+        assay_type: "16s_amplicon"
+        note: "Core sewer-pipe biofilm and influent taxon."
+
+  - name: "Bacteroides vulgatus"
+    taxid: 821
+    rank: "species"
+    kingdom: "bacteria"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.16
+    abundance_range: [0.05, 0.25]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MGnify:wastewater"
+        assay_type: "shotgun_dna"
+        note: "Dominant human faecal input representative."
+
+  - name: "Faecalibacterium prausnitzii"
+    taxid: 853
+    rank: "species"
+    kingdom: "bacteria"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.12
+    abundance_range: [0.03, 0.18]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MGnify:wastewater"
+        assay_type: "shotgun_dna"
+        note: "Abundant gut commensal in municipal influent."
+
+  - name: "Aeromonas caviae"
+    taxid: 648
+    rank: "species"
+    kingdom: "bacteria"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.10
+    abundance_range: [0.02, 0.15]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MiDAS_4"
+        assay_type: "shotgun_dna"
+        note: "Common aquatic/sewer resident."
+
+  - name: "Escherichia coli"
+    taxid: 562
+    rank: "species"
+    kingdom: "bacteria"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.08
+    abundance_range: [0.01, 0.12]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MGnify:wastewater"
+        assay_type: "shotgun_dna"
+        note: "Standard faecal indicator bacterium."
+
+  # --- Archaea ---
+  - name: "Methanobrevibacter smithii"
+    taxid: 2173
+    rank: "species"
+    kingdom: "archaea"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.02
+    abundance_range: [0.005, 0.04]
+    role: "baseline"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MGnify:wastewater"
+        assay_type: "shotgun_dna"
+        note: "Human gut methanogen detected in raw influent."
+
+  # --- Viruses (phages + dietary indicator + enteric pathogen spike-ins) ---
+  - name: "Carjivirus communis"
+    taxid: 2955582
+    rank: "species"
+    kingdom: "viruses"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.035
+    abundance_range: [0.01, 0.08]
+    role: "indicator"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "virome_literature"
+        assay_type: "virome_enriched"
+        note: "Prototypical crAssphage; abundant human faecal viral marker."
+
+  - name: "Pepper mild mottle virus"
+    taxid: 12239
+    rank: "species"
+    kingdom: "viruses"
+    nucleic_acid: "ssRNA+"
+    relative_abundance: 0.010
+    abundance_range: [0.001, 0.03]
+    role: "indicator"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "wastewater_wbe"
+        assay_type: "metatranscriptome_rna"
+        note: "Standard dietary plant RNA virus normalisation marker in wastewater."
+
+  - name: "Norovirus GII"
+    taxid: 122929
+    rank: "no_rank"
+    kingdom: "viruses"
+    nucleic_acid: "ssRNA+"
+    relative_abundance: 0.003
+    abundance_range: [0.0001, 0.01]
+    role: "target_pathogen"
+    genome_policy: "specific_accession"
+    accessions: ["NC_039477.1"]
+    evidence:
+      - source_id: "wastewater_wbe"
+        assay_type: "virome_enriched"
+        note: "Clinically relevant enteric RNA virus target (often low abundance)."
+
+  - name: "Enterovirus B"
+    taxid: 138949
+    rank: "species"
+    kingdom: "viruses"
+    nucleic_acid: "ssRNA+"
+    relative_abundance: 0.002
+    abundance_range: [0.0001, 0.008]
+    role: "target_pathogen"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "wastewater_wbe"
+        assay_type: "virome_enriched"
+        note: "Common sewage surveillance picornavirus."
+
+  # --- Host / Eukaryotic background ---
+  - name: "Homo sapiens"
+    taxid: 9606
+    rank: "species"
+    kingdom: "host_or_eukaryote"
+    nucleic_acid: "dsDNA"
+    relative_abundance: 0.15
+    abundance_range: [0.05, 0.30]
+    role: "host_background"
+    genome_policy: "reference_or_representative"
+    evidence:
+      - source_id: "MGnify:wastewater"
+        assay_type: "shotgun_dna"
+        note: "Sloughed human epithelial cells and dietary/eukaryotic background proxy."
+
+library_prep:
+  molecule_target: "total_nucleic_acid"
+  fragmentation:
+    model: "lognormal"
+    mean_bp: 350
+    sd_bp: 110
+    min_bp: 80
+  rna_degradation_index: 0.35   # 0 = intact, 1 = severely degraded
+  host_depletion_efficiency: 0.0
+  amplification:
+    method: "sispa"             # none | pcr | sispa | mda | tiling_amplicon
+    cycles: 25
+    gc_bias_strength: 0.25
+    chimera_rate: 0.02
+
+simulation:
+  platform: "illumina"          # illumina | ont_dna | ont_drs
+  backend: "insilicoseq"        # insilicoseq | badread | squigulator
+  model_profile: "novaseq"
+  total_reads: 1000000
+  seed: 42
