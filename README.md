@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Recipe-driven ground-truth biome and metagenomic sample simulator</strong><br />
-  <em>Version <code>0.1.0</code> (unified CLI with 29 offline unit tests)</em>
+  <em>Version <code>0.1.0</code> (unified CLI with 30 offline unit tests)</em>
 </p>
 
 ---
@@ -44,7 +44,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-# Verify installation (29 offline unit tests, no network access required)
+# Verify installation (30 offline unit tests, no network access required)
 PYTHONPATH=src python -m unittest discover -s tests -v
 biomesmith --help
 ```
@@ -163,7 +163,7 @@ Only tools required for the stages being executed need to be installed:
 | Multi-kingdom tracking across bacteria, archaea, viruses, fungi and host/eukaryotes | Molar or genome-copy abundance input mode (`read_fraction` only in `v0.1.0`) |
 | Ingestion of Kraken2, MMseqs2 (`*_report`) and Bracken outputs | Europe PMC open-access literature drafter for host and matrix priors (`docs/architecture_nlp_drafter.md`) |
 | Unified `biomesmith` CLI covering all pipeline stages (`discover`, `subsample`, `parse-report`, `aggregate`, `fetch`, `plan`, `validate`) | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
-| Built-in biome presets (`wastewater`, `shellfish`, `river`, `lake`, `seawater`, `soil`, `human_gut` and `fermented_food`) | Pre-computed curated empirical biome packs generated from HPC Kraken2 runs |
+| Built-in biome presets (`wastewater`, `shellfish`, `river`, `lake`, `seawater`, `soil`, `human_gut`, `milk_kefir` and `water_kefir`) | Pre-computed curated empirical biome packs generated from HPC Kraken2 runs |
 | InSilicoSeq (Illumina) and Badread (ONT) runner generation | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
 | Molecule filtering, host depletion, Zipfian rare-tail allocation and pathogen spike-ins | NCBI SRA STAT cloud SQL backend; targeted *in silico* PCR simulation (implemented separately in [MockPCR](https://github.com/ahfitzpa/mockpcr)) |
 

@@ -9,6 +9,7 @@ import httpx
 from biomesmith.drafter.mgnify import (
     fetch_ena_runs_for_study,
     fetch_filtered_studies,
+    fetch_sra_runs_by_keyword,
     resolve_biome_lineage,
     write_studies_tsv,
 )
@@ -103,6 +104,42 @@ class TestMGnifyExplorer(unittest.TestCase):
             lines = out.read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(lines), 2)
             self.assertIn("Clean title line", lines[1])
+
+
+    def test_fetch_sra_runs_by_keyword_filters_shallow_runs(self) -> None:
+        esearch_json = {"esearchresult": {"count": "2", "idlist": ["101", "102"]}}
+        esummary_json = {
+            "result": {
+                "101": {
+                    "expxml": '<Study acc="ERP192506"/><Bioproject>PRJEB999</Bioproject><Platform>ILLUMINA</Platform>',
+                    "runs": '<Run acc="ERR17219036" total_spots="6787764"/>',
+                },
+                "102": {
+                    "expxml": '<Study acc="ERP192506"/><Bioproject>PRJEB999</Bioproject><Platform>ILLUMINA</Platform>',
+                    "runs": '<Run acc="ERR17219037" total_spots="1000"/>',
+                },
+            }
+        }
+
+        def mock_handler(request: httpx.Request) -> httpx.Response:
+            if "esearch.fcgi" in str(request.url):
+                return httpx.Response(200, json=esearch_json)
+            if "esummary.fcgi" in str(request.url):
+                return httpx.Response(200, json=esummary_json)
+            return httpx.Response(404)
+
+        with httpx.Client(transport=httpx.MockTransport(mock_handler)) as client:
+            total, runs = fetch_sra_runs_by_keyword(
+                client,
+                search_phrase="milk kefir",
+                molecule_type="dna",
+                biome_label="milk_kefir",
+                min_reads=250_000,
+            )
+
+        self.assertEqual(total, 2)
+        self.assertEqual([r["run_accession"] for r in runs], ["ERR17219036"])
+        self.assertEqual(runs[0]["study_accession"], "ERP192506")
 
 
 if __name__ == "__main__":

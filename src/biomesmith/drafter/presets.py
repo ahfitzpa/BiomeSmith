@@ -14,6 +14,7 @@ class BiomePreset:
     default_queries: tuple[str, ...]
     expected_kingdoms: tuple[str, ...]
     matrix_notes: str
+    sra_search: str | None = None
 
 
 BIOME_PRESETS: dict[str, BiomePreset] = {
@@ -101,16 +102,30 @@ BIOME_PRESETS: dict[str, BiomePreset] = {
         expected_kingdoms=("bacteria", "archaea", "viruses", "host_or_eukaryote"),
         matrix_notes="Bacteroidota/Bacillota dominated, Methanobrevibacter, gut bacteriophages and low (<5%) human host DNA.",
     ),
-    "fermented_food": BiomePreset(
-        key="fermented_food",
-        label="Fermented food and beverage matrix",
+    "milk_kefir": BiomePreset(
+        key="milk_kefir",
+        label="Milk kefir (fermented dairy)",
         envo_id="ENVO:00002002",
-        mgnify_lineage="root:Engineered:Food production",
+        mgnify_lineage="root:Engineered:Food production:Dairy products",
         default_queries=(
-            '("fermented food" OR "kimchi" OR "kefir" OR "cheese" OR "sourdough") AND "shotgun metagenom*" AND "relative abundance"',
-            '("fermented food" OR "dairy" OR "fermentation") AND ("bacteriophage" OR "yeast" OR "fungi") AND "metagenom*"',
+            '"milk kefir" AND "shotgun metagenom*" AND "relative abundance"',
+            '"milk kefir" AND ("Lactobacillus" OR "Lactococcus" OR "Kluyveromyces" OR "bacteriophage")',
         ),
         expected_kingdoms=("bacteria", "fungi", "viruses", "host_or_eukaryote"),
-        matrix_notes="Lactic acid bacteria (Lactobacillus, Leuconostoc, Lactococcus), yeasts and fungi (Saccharomyces, Kluyveromyces), dairy or plant phages and substrate DNA.",
+        matrix_notes="Milk kefir grains and beverage with lactic acid bacteria (Lactobacillus kefiranofaciens, Lactococcus lactis, Leuconostoc), yeasts (Kluyveromyces, Saccharomyces), dairy phages and bovine DNA.",
+        sra_search="milk kefir",
+    ),
+    "water_kefir": BiomePreset(
+        key="water_kefir",
+        label="Water kefir (fermented sucrose beverage)",
+        envo_id="ENVO:00002002",
+        mgnify_lineage="root:Engineered:Food production:Fermented beverages",
+        default_queries=(
+            '"water kefir" AND "shotgun metagenom*" AND "relative abundance"',
+            '"water kefir" AND ("Liquorilactobacillus" OR "Zymomonas" OR "Bifidobacterium" OR "Saccharomyces")',
+        ),
+        expected_kingdoms=("bacteria", "fungi", "viruses", "host_or_eukaryote"),
+        matrix_notes="Water kefir grains and liquor with lactic and acetic acid bacteria (Liquorilactobacillus, Lentilactobacillus, Acetobacter), Bifidobacterium, Zymomonas and Saccharomyces cerevisiae.",
+        sra_search="water kefir",
     ),
 }

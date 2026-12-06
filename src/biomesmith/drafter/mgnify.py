@@ -1,19 +1,24 @@
-"""Explore MGnify API v2 biome lineages, enforce DNA/RNA molecule type and list ENA runs.
+"""Explore MGnify API v2 biome lineages or NCBI SRA keywords and list DNA/RNA shotgun runs.
 
 Strictly excludes amplicon/16S work:
-  --molecule dna -> MGnify 'metagenomic' / ENA 'WGS'
-  --molecule rna -> MGnify 'metatranscriptomic' / ENA 'RNA-Seq'
+  --molecule dna -> MGnify 'metagenomic' / ENA-SRA 'WGS'
+  --molecule rna -> MGnify 'metatranscriptomic' / ENA-SRA 'RNA-Seq'
 
 Run directly:
-    python -m biomesmith.drafter.mgnify --biome wastewater --molecule dna \\
+    biomesmith discover --biome wastewater --molecule dna \\
         --exclude-subbiome "Industrial wastewater,Activated Sludge,Nutrient removal" \\
         --limit 10 --runs-out data/wastewater_dna_runs.tsv
+
+    biomesmith discover --biome milk_kefir --molecule dna \\
+        --runs-per-study 10 --runs-out data/milk_kefir_dna_runs.tsv
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import os
+import re
 from pathlib import Path
 
 import httpx
@@ -22,6 +27,8 @@ from biomesmith.drafter.presets import BIOME_PRESETS
 
 MGNIFY_API_V2 = "https://www.ebi.ac.uk/metagenomics/api/v2"
 ENA_FILEREPORT_URL = "https://www.ebi.ac.uk/ena/portal/api/filereport"
+NCBI_ESEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+NCBI_ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 
 MOLECULE_TO_MGNIFY_ASSAY = {
     "dna": "metagenomic",
@@ -30,6 +37,10 @@ MOLECULE_TO_MGNIFY_ASSAY = {
 MOLECULE_TO_ENA_STRATEGIES = {
     "dna": {"wgs", "wcs", "wga"},
     "rna": {"rna-seq", "other"},
+}
+MOLECULE_TO_SRA_FILTER = {
+    "dna": "metagenomic[Source] AND wgs[Strategy]",
+    "rna": "metatranscriptomic[Source] AND rna-seq[Strategy]",
 }
 
 STUDY_FIELDS = (
@@ -52,6 +63,11 @@ RUN_FIELDS = (
     "read_count",
     "biome_lineage",
 )
+
+RUN_ATTR_RE = re.compile(r'acc="([^"]+)"\s+total_spots="(\d+)"')
+STUDY_ATTR_RE = re.compile(r'<Study\s+acc="([^"]+)"')
+BIOPROJECT_RE = re.compile(r'<Bioproject>([^<]+)</Bioproject>')
+PLATFORM_RE = re.compile(r'<Platform[^>]*>([^<]+)</Platform>')
 
 
 def resolve_biome_lineage(biome_query: str) -> str:
@@ -238,6 +254,98 @@ def fetch_ena_runs_for_study(
     return runs
 
 
+def fetch_sra_runs_by_keyword(
+    client: httpx.Client,
+    search_phrase: str,
+    molecule_type: str,
+    biome_label: str,
+    max_runs: int = 20,
+    max_runs_per_study: int = 10,
+    min_reads: int = 250_000,
+    max_scan: int = 80,
+) -> tuple[int, list[dict[str, str]]]:
+    """Query NCBI SRA by exact phrase for specific niches (such as milk kefir or water kefir)."""
+    if molecule_type not in MOLECULE_TO_SRA_FILTER:
+        raise ValueError(f"molecule_type must be 'dna' or 'rna' (got '{molecule_type}').")
+
+    term = f'"{search_phrase}" AND {MOLECULE_TO_SRA_FILTER[molecule_type]}'
+    params: dict[str, str | int] = {
+        "db": "sra",
+        "term": term,
+        "retmode": "json",
+        "retmax": max_scan,
+    }
+    if api_key := os.environ.get("NCBI_API_KEY", "").strip():
+        params["api_key"] = api_key
+
+    sr = client.get(NCBI_ESEARCH_URL, params=params)
+    sr.raise_for_status()
+    esearch = sr.json().get("esearchresult", {})
+    total_count = int(esearch.get("count", 0))
+    uids = esearch.get("idlist") or []
+    if not uids:
+        return total_count, []
+
+    runs: list[dict[str, str]] = []
+    seen_runs: set[str] = set()
+    per_study_counts: dict[str, int] = {}
+    source_label = "METAGENOMIC" if molecule_type == "dna" else "METATRANSCRIPTOMIC"
+    strategy_label = "WGS" if molecule_type == "dna" else "RNA-SEQ"
+
+    # Fetch esummary in chunks of 40 UIDs to stay within URL length limits.
+    for offset in range(0, len(uids), 40):
+        if len(runs) >= max_runs:
+            break
+        chunk = uids[offset : offset + 40]
+        sum_params: dict[str, str] = {"db": "sra", "id": ",".join(chunk), "retmode": "json"}
+        if api_key := os.environ.get("NCBI_API_KEY", "").strip():
+            sum_params["api_key"] = api_key
+        er = client.get(NCBI_ESUMMARY_URL, params=sum_params)
+        er.raise_for_status()
+        result_map = er.json().get("result", {})
+
+        for uid in chunk:
+            if len(runs) >= max_runs:
+                break
+            entry = result_map.get(uid) or {}
+            expxml = str(entry.get("expxml", ""))
+            runs_xml = str(entry.get("runs", ""))
+
+            m_study = STUDY_ATTR_RE.search(expxml)
+            m_proj = BIOPROJECT_RE.search(expxml)
+            m_plat = PLATFORM_RE.search(expxml)
+            study_acc = m_study.group(1) if m_study else f"SRA_{uid}"
+            ena_study = m_proj.group(1) if m_proj else study_acc
+            platform = m_plat.group(1).strip() if m_plat else "ILLUMINA"
+
+            for m_run in RUN_ATTR_RE.finditer(runs_xml):
+                run_acc = m_run.group(1)
+                spots = int(m_run.group(2))
+                if run_acc in seen_runs or spots < min_reads:
+                    continue
+                if per_study_counts.get(study_acc, 0) >= max_runs_per_study:
+                    continue
+                seen_runs.add(run_acc)
+                per_study_counts[study_acc] = per_study_counts.get(study_acc, 0) + 1
+                runs.append(
+                    {
+                        "study_accession": study_acc,
+                        "ena_study": ena_study,
+                        "run_accession": run_acc,
+                        "molecule_type": molecule_type,
+                        "library_source": source_label,
+                        "library_strategy": strategy_label,
+                        "instrument_platform": platform,
+                        "read_count": str(spots),
+                        "biome_lineage": biome_label,
+                    }
+                )
+                if len(runs) >= max_runs:
+                    break
+
+    return total_count, runs
+
+
 def format_study_row(study: dict) -> dict[str, str]:
     """Flatten one MGnify v2 study object into a single TSV-safe record."""
     clean_title = " ".join(str(study.get("title", "")).split())
@@ -271,24 +379,71 @@ def write_studies_tsv(studies: list[dict], output_path: Path) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Explore MGnify v2 biomes and list DNA/RNA shotgun runs (no 16S/amplicon)."
+        description="Discover DNA/RNA shotgun runs via MGnify v2 or NCBI SRA keyword search (no 16S/amplicon)."
     )
-    parser.add_argument("--biome", required=True, help="Preset key (such as wastewater) or 'root:...' lineage.")
+    parser.add_argument(
+        "--biome",
+        required=True,
+        help="Preset key (such as wastewater, milk_kefir, water_kefir) or 'root:...' MGnify lineage.",
+    )
     parser.add_argument("--molecule", required=True, choices=("dna", "rna"), help="Run molecule type.")
-    parser.add_argument("--exclude-subbiome", default="", help="Comma-separated sub-biomes to exclude.")
-    parser.add_argument("--exact-biome", action="store_true", help="Exclude all child sub-biomes.")
-    parser.add_argument("--limit", type=int, default=10, help="Max qualifying studies to collect.")
-    parser.add_argument("--max-scan", type=int, default=80, help="Max raw MGnify studies to inspect.")
-    parser.add_argument("--runs-per-study", type=int, default=2, help="Max ENA runs per study.")
-    parser.add_argument("--min-reads", type=int, default=250_000, help="Minimum spots per ENA run.")
-    parser.add_argument("--out", type=Path, default=None, help="Optional TSV path for studies.")
-    parser.add_argument("--runs-out", type=Path, default=None, help="Optional TSV path for ENA runs.")
+    parser.add_argument(
+        "--source",
+        choices=("auto", "mgnify", "sra"),
+        default="auto",
+        help="Discovery backend: auto (uses SRA for phrase presets like milk_kefir, else MGnify), mgnify or sra.",
+    )
+    parser.add_argument(
+        "--search",
+        default=None,
+        help="Exact NCBI SRA search phrase (such as 'milk kefir' or 'water kefir'); implies --source sra.",
+    )
+    parser.add_argument("--exclude-subbiome", default="", help="Comma-separated MGnify sub-biomes to exclude.")
+    parser.add_argument("--exact-biome", action="store_true", help="Exclude all child MGnify sub-biomes.")
+    parser.add_argument("--limit", type=int, default=10, help="Max qualifying studies (MGnify) or runs (SRA).")
+    parser.add_argument("--max-scan", type=int, default=80, help="Max raw studies or SRA records to inspect.")
+    parser.add_argument("--runs-per-study", type=int, default=2, help="Max runs collected per study.")
+    parser.add_argument("--min-reads", type=int, default=250_000, help="Minimum spots per run.")
+    parser.add_argument("--out", type=Path, default=None, help="Optional TSV path for MGnify studies.")
+    parser.add_argument("--runs-out", type=Path, default=None, help="Optional TSV path for run manifest.")
     parser.add_argument("--timeout", type=float, default=20.0, help="HTTP timeout in seconds.")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
+    preset = BIOME_PRESETS.get(args.biome.lower())
+    sra_phrase = args.search or (preset.sra_search if preset else None)
+    use_sra = args.source == "sra" or (args.source == "auto" and sra_phrase is not None)
+
+    if use_sra:
+        phrase = sra_phrase or args.biome
+        biome_label = preset.mgnify_lineage if preset else args.biome
+        with httpx.Client(timeout=args.timeout) as client:
+            total, all_runs = fetch_sra_runs_by_keyword(
+                client,
+                search_phrase=phrase,
+                molecule_type=args.molecule,
+                biome_label=biome_label,
+                max_runs=max(args.limit, args.runs_per_study),
+                max_runs_per_study=args.runs_per_study,
+                min_reads=args.min_reads,
+                max_scan=args.max_scan,
+            )
+        print(
+            f"Source: NCBI SRA | Query: \"{phrase}\" | Molecule: {args.molecule.upper()} | "
+            f"Matched records: {total} | Collected runs: {len(all_runs)}"
+        )
+        for run in all_runs[:15]:
+            print(
+                f"  {run['run_accession']}  study={run['study_accession']}  "
+                f"spots={int(run['read_count']):,}  ({run['instrument_platform']})"
+            )
+        if args.runs_out is not None:
+            write_tsv(all_runs, RUN_FIELDS, args.runs_out)
+            print(f"Saved {len(all_runs)} SRA runs -> {args.runs_out}")
+        return
+
     biome_lineage = resolve_biome_lineage(args.biome)
     excluded = tuple(x.strip() for x in args.exclude_subbiome.split(",") if x.strip())
 
@@ -302,7 +457,7 @@ def main(argv: list[str] | None = None) -> None:
             exact_biome=args.exact_biome,
             max_scan=args.max_scan,
         )
-        all_runs: list[dict[str, str]] = []
+        all_runs = []
         if args.runs_out is not None:
             for study in studies:
                 all_runs.extend(

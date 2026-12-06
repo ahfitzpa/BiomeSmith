@@ -31,11 +31,11 @@ class TestUnifiedCli(unittest.TestCase):
         ):
             self.assertIn(cmd, result.stdout)
 
-    def test_list_biomes_includes_fermented_food(self) -> None:
+    def test_list_biomes_includes_kefir_presets(self) -> None:
         result = self.runner.invoke(app, ["list-biomes"])
         self.assertEqual(result.exit_code, 0)
-        self.assertIn("fermented_food", result.stdout)
-        self.assertIn("root:Engineered:Food production", result.stdout)
+        self.assertIn("milk_kefir", result.stdout)
+        self.assertIn("water_kefir", result.stdout)
 
     def test_validate_starter_recipe(self) -> None:
         result = self.runner.invoke(
@@ -84,7 +84,7 @@ class TestUnifiedCli(unittest.TestCase):
                     "--reports",
                     str(parsed),
                     "--biome",
-                    "fermented_food",
+                    "milk_kefir",
                     "--molecule",
                     "dna",
                     "--out",
