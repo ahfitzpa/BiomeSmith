@@ -19,6 +19,7 @@ import argparse
 import csv
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -218,6 +219,7 @@ def fetch_ena_runs_for_study(
             "result": "read_run",
             "fields": "run_accession,library_source,library_strategy,instrument_platform,read_count",
             "format": "tsv",
+            "limit": max(max_runs_per_study * 25, 50),
         },
     )
     response.raise_for_status()
@@ -494,15 +496,19 @@ def main(argv: list[str] | None = None) -> None:
         all_runs = []
         if args.runs_out is not None:
             for study in studies:
-                all_runs.extend(
-                    fetch_ena_runs_for_study(
-                        client,
-                        study,
-                        molecule_type=args.molecule,
-                        max_runs_per_study=args.runs_per_study,
-                        min_reads=args.min_reads,
+                try:
+                    all_runs.extend(
+                        fetch_ena_runs_for_study(
+                            client,
+                            study,
+                            molecule_type=args.molecule,
+                            max_runs_per_study=args.runs_per_study,
+                            min_reads=args.min_reads,
+                        )
                     )
-                )
+                except httpx.HTTPError as exc:
+                    acc = study.get("accession", "unknown")
+                    print(f"Warning: skipping ENA lookup for {acc} ({exc})", file=sys.stderr)
 
     print(f"Biome: {biome_lineage} | Molecule: {args.molecule.upper()} | Studies: {len(studies)}")
     for study in studies:
