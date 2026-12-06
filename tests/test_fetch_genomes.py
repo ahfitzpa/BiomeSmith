@@ -101,6 +101,7 @@ class TestFetchGenomes(unittest.TestCase):
                     genomes_dir=tmp / "genomes",
                     local_overrides=overrides,
                     client=client,
+                    request_delay=0.0,
                 )
 
         by_taxid = {t["taxid"]: t for t in lock["taxa"]}
@@ -110,6 +111,41 @@ class TestFetchGenomes(unittest.TestCase):
         self.assertAlmostEqual(by_taxid[122929]["gc_fraction"], 1.0)
         self.assertEqual(by_taxid[9606]["source"], "local_override")
         self.assertEqual(by_taxid[9606]["genome_length_bp"], 8)
+
+    def test_build_lockfile_retries_after_ncbi_429(self) -> None:
+        recipe = BiomeRecipe.model_validate(
+            {
+                "metadata": {"name": "retry_test"},
+                "biome": {"label": "Retry biome"},
+                "kingdom_fractions": {"bacteria": 1.0},
+                "taxa": [
+                    {"name": "Escherichia coli", "taxid": 562, "kingdom": "bacteria", "relative_abundance": 1.0}
+                ],
+            }
+        )
+        attempts = {"count": 0}
+
+        def mock_handler(request: httpx.Request) -> httpx.Response:
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                return httpx.Response(429, headers={"Retry-After": "0"})
+            return httpx.Response(
+                200,
+                json={"reports": [{"accession": "GCF_000005845.2", "assembly_stats": {"total_sequence_length": "8"}}]},
+            )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with httpx.Client(transport=httpx.MockTransport(mock_handler)) as client:
+                lock = build_lockfile(
+                    recipe,
+                    genomes_dir=Path(tmpdir) / "genomes",
+                    resolve_only=True,
+                    client=client,
+                    request_delay=0.0,
+                )
+
+        self.assertEqual(attempts["count"], 2)
+        self.assertEqual(lock["taxa"][0]["accession"], "GCF_000005845.2")
 
 
 if __name__ == "__main__":

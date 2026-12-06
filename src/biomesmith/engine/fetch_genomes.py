@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import os
+import time
 import zipfile
 from pathlib import Path
 
@@ -37,6 +38,29 @@ def ncbi_headers() -> dict[str, str]:
     return {"api-key": api_key} if api_key else {}
 
 
+def _get_with_retry(
+    client: httpx.Client,
+    url: str,
+    *,
+    params: dict | None = None,
+    headers: dict[str, str] | None = None,
+    max_retries: int = 5,
+    base_backoff: float = 1.0,
+) -> httpx.Response:
+    """Issue a GET request with exponential retry backoff on HTTP 429/5xx throttling."""
+    for attempt in range(max_retries + 1):
+        resp = client.get(url, params=params, headers=headers)
+        if resp.status_code not in {429, 500, 502, 503, 504} or attempt == max_retries:
+            return resp
+        retry_after = resp.headers.get("Retry-After", "").strip()
+        try:
+            delay = float(retry_after) if retry_after else base_backoff * (2**attempt)
+        except ValueError:
+            delay = base_backoff * (2**attempt)
+        time.sleep(max(delay, 0.0))
+    raise RuntimeError("Unreachable retry loop exit.")
+
+
 def resolve_cellular_assembly(client: httpx.Client, taxid: int) -> dict:
     """Resolve the best RefSeq reference (or representative/GenBank) assembly for a cellular TaxID."""
     url = f"{DATASETS_V2}/genome/taxon/{taxid}/dataset_report"
@@ -47,7 +71,7 @@ def resolve_cellular_assembly(client: httpx.Client, taxid: int) -> dict:
         {"page_size": 1},
     )
     for params in filter_tiers:
-        resp = client.get(url, params=params, headers=ncbi_headers())
+        resp = _get_with_retry(client, url, params=params, headers=ncbi_headers())
         resp.raise_for_status()
         reports = resp.json().get("reports") or []
         if reports:
@@ -77,14 +101,14 @@ def resolve_viral_accession(client: httpx.Client, taxid: int) -> dict:
         }
         if api_key := os.environ.get("NCBI_API_KEY", "").strip():
             esearch_params["api_key"] = api_key
-        er = client.get(ESEARCH_URL, params=esearch_params)
+        er = _get_with_retry(client, ESEARCH_URL, params=esearch_params)
         er.raise_for_status()
         id_list = er.json().get("esearchresult", {}).get("idlist") or []
         if id_list:
             return {"accession": id_list[0], "source": "ncbi_nuccore_refseq", "estimated_length_bp": 0}
 
     url = f"{DATASETS_V2}/virus/taxon/{taxid}/dataset_report"
-    resp = client.get(url, params={"page_size": 25}, headers=ncbi_headers())
+    resp = _get_with_retry(client, url, params={"page_size": 25}, headers=ncbi_headers())
     if resp.status_code == 200:
         reports = resp.json().get("reports") or []
         if reports:
@@ -155,7 +179,8 @@ def download_genome_fasta(
 
     if source == "ncbi_datasets_genome":
         url = f"{DATASETS_V2}/genome/accession/{accession}/download"
-        resp = client.get(
+        resp = _get_with_retry(
+            client,
             url,
             params={"include_annotation_type": "GENOME_FASTA"},
             headers=ncbi_headers(),
@@ -200,15 +225,18 @@ def build_lockfile(
     max_genome_mb: float | None = None,
     local_overrides: dict[int, Path] | None = None,
     client: httpx.Client | None = None,
+    request_delay: float | None = None,
 ) -> dict:
     """Resolve (and optionally download) all recipe taxa into a reproducible lock dictionary."""
     overrides = local_overrides or {}
     own_client = client is None
-    http_client = client or httpx.Client(timeout=60.0, follow_redirects=True)
+    has_key = bool(os.environ.get("NCBI_API_KEY", "").strip())
+    delay = (0.12 if has_key else 0.35) if request_delay is None else request_delay
+    http_client = client or httpx.Client(timeout=120.0, follow_redirects=True)
     entries: list[dict] = []
 
     try:
-        for taxon in recipe.taxa:
+        for idx, taxon in enumerate(recipe.taxa):
             if taxon.taxid in overrides:
                 local_path = overrides[taxon.taxid]
                 stats = compute_fasta_stats(local_path)
@@ -227,6 +255,8 @@ def build_lockfile(
                 )
                 continue
 
+            if idx > 0 and delay > 0:
+                time.sleep(delay)
             resolved = resolve_taxon(http_client, taxon)
             est_mb = resolved["estimated_length_bp"] / 1_000_000.0
             skip_size = max_genome_mb is not None and est_mb > max_genome_mb

@@ -73,15 +73,18 @@ def compute_simulation_plan(recipe: BiomeRecipe, lock: dict, backend: str) -> li
     mean_len = recipe.library_prep.fragmentation.mean_bp
     total_reads = recipe.simulation.total_reads
 
-    # Compute surviving pre-normalisation weights after molecule filtering and host depletion.
+    # Compute surviving pre-normalisation weights after molecule filtering, host depletion and skipped genomes.
     weighted: list[tuple] = []
     for taxon in recipe.taxa:
         locked = lock_by_taxid.get(taxon.taxid)
         if locked is None:
             raise KeyError(f"TaxID {taxon.taxid} ({taxon.name}) missing from lockfile.")
 
+        status = str(locked.get("status") or "")
         weight = taxon.relative_abundance
-        if molecule_target == "dna" and "RNA" in taxon.nucleic_acid:
+        if status.startswith("skipped_"):
+            weight = 0.0
+        elif molecule_target == "dna" and "RNA" in taxon.nucleic_acid:
             weight = 0.0
         elif taxon.role == "host_background":
             weight *= 1.0 - depletion

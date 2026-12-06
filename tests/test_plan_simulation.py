@@ -113,6 +113,41 @@ class TestPlanSimulation(unittest.TestCase):
         self.assertEqual(br_script.count("badread simulate"), 3)
         self.assertIn("--chimeras 1.0", br_script)
 
+    def test_skipped_oversized_genomes_are_excluded_and_renormalised(self) -> None:
+        recipe = make_test_recipe()
+        lock = {
+            "taxa": [
+                {
+                    "taxid": 29159,
+                    "accession": "GCF_HOST",
+                    "genome_length_bp": 600_000_000,
+                    "status": "skipped_gt_250mb",
+                    "fasta_path": None,
+                },
+                {
+                    "taxid": 670,
+                    "accession": "GCF_VIBRIO",
+                    "genome_length_bp": 5_000_000,
+                    "status": "ready",
+                    "fasta_path": "genomes/GCF_VIBRIO.fna",
+                },
+                {
+                    "taxid": 122929,
+                    "accession": "NC_039477.1",
+                    "genome_length_bp": 7500,
+                    "status": "ready",
+                    "fasta_path": "genomes/NC_039477.1.fna",
+                },
+            ]
+        }
+        plan = compute_simulation_plan(recipe, lock, backend="insilicoseq")
+        by_taxid = {r["taxid"]: r for r in plan}
+        self.assertEqual(by_taxid[29159]["target_reads"], 0)
+        self.assertAlmostEqual(by_taxid[670]["effective_read_frac"], 0.75, places=4)
+        self.assertAlmostEqual(by_taxid[122929]["effective_read_frac"], 0.25, places=4)
+        iss_script = render_insilicoseq_script(recipe, plan, Path("out/iss_abundance.tsv"), "out/unit")
+        self.assertNotIn("GCF_HOST", iss_script)
+
 
 if __name__ == "__main__":
     unittest.main()
