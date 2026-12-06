@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: BiomeSmith
+message: If you use BiomeSmith in published work, please cite this repository.
+type: software
+authors:
+  - family-names: Fitzpatrick
+    given-names: Amy
+repository-code: https://github.com/ahfitzpa/biomesmith
+url: https://github.com/ahfitzpa/biomesmith
+license: MIT
+version: 0.1.0
+keywords:
+  - metagenomics
+  - metatranscriptomics
+  - microbiome
+  - benchmarking
+  - simulation
+  - bioinformatics

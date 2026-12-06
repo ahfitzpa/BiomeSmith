@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Recipe-driven ground-truth biome and metagenomic sample simulator</strong><br />
-  <em>Version <code>0.1.0</code> (unified CLI with 30 offline unit tests)</em>
+  <em>Version <code>0.1.0</code> (unified CLI with 36 offline unit tests)</em>
 </p>
 
 ---
@@ -44,12 +44,19 @@ python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-# Verify installation (30 offline unit tests, no network access required)
+# Verify installation (36 offline unit tests, no network access required)
 PYTHONPATH=src python -m unittest discover -s tests -v
 biomesmith --help
 ```
 
-External bioinformatics tools (`sra-tools`, `kraken2`, `bracken`, `mmseqs2`, `InSilicoSeq` and `badread`) are installed separately via `conda`, `mamba` or cluster modules (see Dependencies and compute).
+A single Conda or Mamba environment file (`environment.yml`) is also provided for Linux and HPC clusters to install BiomeSmith alongside `sra-tools`, `kraken2`, `bracken`, `insilicoseq` and `badread`:
+
+```bash
+mamba env create -f environment.yml
+conda activate biomesmith
+```
+
+External bioinformatics tools can alternatively be loaded via cluster modules (see Dependencies and compute).
 
 ---
 
@@ -106,10 +113,10 @@ biomesmith parse-report \
   --report data/ERR1101751.kreport --sample-id ERR1101751 \
   --molecule dna --rank S --out data/reports/ERR1101751.tsv
 
-# 4. Pool parsed reports into a validated recipe.yaml with optional rare-tail and pathogen spike-in
+# 4. Pool parsed reports into a validated recipe.yaml (uncapped by default; pass --top-n to subset)
 biomesmith aggregate \
   --reports data/reports/*.tsv --biome wastewater --molecule dna \
-  --top-n 30 --rare-tail-taxa 20 --rare-tail-fraction 0.05 \
+  --min-prevalence 0.2 \
   --spike-in "Norovirus GII:122929:viruses:ssRNA+:0.0001" \
   --out recipes/drafts/wastewater_dna_consensus.yaml
 ```

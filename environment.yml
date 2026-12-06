@@ -1,0 +1,15 @@
+name: biomesmith
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.10,<3.13
+  - pip
+  - sra-tools
+  - kraken2>=2.1.3
+  - bracken
+  - insilicoseq
+  - badread
+  - pip:
+      - -e .
