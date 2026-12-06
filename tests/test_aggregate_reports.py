@@ -52,6 +52,47 @@ class TestAggregateReports(unittest.TestCase):
         self.assertAlmostEqual(by_taxid[122929].relative_abundance, 0.001)
         self.assertAlmostEqual(by_taxid[28198].relative_abundance, 0.05)  # rare-tail member
 
+    def test_uncapped_top_n_zero_retains_all_qualifying_taxa(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            p1 = Path(tmpdir) / "r1.tsv"
+            p2 = Path(tmpdir) / "r2.tsv"
+            p1.write_text(RUN_1, encoding="utf-8")
+            p2.write_text(RUN_2, encoding="utf-8")
+
+            recipe = build_consensus_recipe(
+                [p1, p2],
+                biome_key="wastewater",
+                molecule_type="rna",
+                top_n=0,
+                min_prevalence=0.5,
+            )
+
+        self.assertEqual(len(recipe.taxa), 4)
+        self.assertAlmostEqual(sum(t.relative_abundance for t in recipe.taxa), 1.0, places=6)
+
+    def test_rare_tail_never_exceeds_lowest_core_taxon(self) -> None:
+        skewed = (
+            "sample_id\tmolecule_type\tclassifier\tkingdom\trank\ttaxid\ttaxon_name\tclade_reads\trelative_abundance\n"
+            "ERR1\tdna\tkraken2_or_mmseqs2\tbacteria\tS\t1597\tLacticaseibacillus paracasei\t99900\t0.999\n"
+            "ERR1\tdna\tkraken2_or_mmseqs2\tbacteria\tS\t215221\tKomagataeibacillus rhaeticus\t20\t0.0002\n"
+            "ERR1\tdna\tkraken2_or_mmseqs2\tbacteria\tS\t2495430\tCurtobacterium sp. Csp2\t5\t0.00005\n"
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            p1 = Path(tmpdir) / "r1.tsv"
+            p1.write_text(skewed, encoding="utf-8")
+            recipe = build_consensus_recipe(
+                [p1],
+                biome_key="water_kefir",
+                molecule_type="dna",
+                top_n=2,
+                min_prevalence=1.0,
+                rare_tail_taxa=1,
+                rare_tail_fraction=0.05,
+            )
+
+        by_taxid = {t.taxid: t.relative_abundance for t in recipe.taxa}
+        self.assertLessEqual(by_taxid[2495430], by_taxid[215221] + 1e-9)
+
 
 if __name__ == "__main__":
     unittest.main()

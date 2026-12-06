@@ -105,13 +105,16 @@ def build_consensus_recipe(
     report_paths: list[Path],
     biome_key: str,
     molecule_type: str,
-    top_n: int = 30,
+    top_n: int = 0,
     min_prevalence: float = 0.2,
     rare_tail_taxa: int = 0,
     rare_tail_fraction: float = 0.05,
     spike_ins: list[dict] | None = None,
 ) -> BiomeRecipe:
-    """Summarise multi-run reports into a validated BiomeRecipe with optional rare tail and spike-ins."""
+    """Summarise multi-run reports into a validated BiomeRecipe with optional rare tail and spike-ins.
+
+    Set top_n=0 (the default) to keep every taxon passing min_prevalence without capping.
+    """
     if molecule_type not in ("dna", "rna"):
         raise ValueError(f"molecule_type must be 'dna' or 'rna' (got '{molecule_type}').")
     sample_ids, taxa_stats = load_tidy_reports(report_paths)
@@ -145,23 +148,38 @@ def build_consensus_recipe(
         )
 
     ranked.sort(key=lambda r: (r["median"], r["mean"]), reverse=True)
-    core = [r for r in ranked if r["prevalence"] >= min_prevalence and r["median"] > 0.0][:top_n]
+    qualifying = [r for r in ranked if r["prevalence"] >= min_prevalence]
+    core = qualifying[:top_n] if top_n > 0 else qualifying
     if not core:
-        core = ranked[:top_n]
+        core = ranked[:top_n] if top_n > 0 else ranked
 
     core_taxids = {r["taxid"] for r in core}
     tail_candidates = [r for r in ranked if r["taxid"] not in core_taxids][:rare_tail_taxa]
 
     # Allocate probability mass cleanly: spike_total + tail_total + core_total == 1.0.
     available = 1.0 - spike_total
+    core_raw_weights = [r["median"] if r["median"] > 0 else r["mean"] for r in core]
+    core_raw_sum = sum(core_raw_weights)
     tail_total = min(rare_tail_fraction, available * 0.5) if tail_candidates else 0.0
-    core_total = available - tail_total
 
-    core_raw_sum = sum(r["median"] if r["median"] > 0 else r["mean"] for r in core)
+    # Cap optional rare-tail mass so the #1 tail taxon never exceeds the smallest core taxon.
+    if tail_candidates and tail_total > 0.0 and core_raw_sum > 0.0:
+        zipf_weights = [1.0 / ((i + 1) ** 1.2) for i in range(len(tail_candidates))]
+        zipf_sum = sum(zipf_weights)
+        min_core_share = min(core_raw_weights) / core_raw_sum
+        top_tail_share = zipf_weights[0] / zipf_sum
+        if top_tail_share > 0.0:
+            # Solve tail_total * top_tail_share <= (available - tail_total) * min_core_share.
+            max_monotonic_tail = available * min_core_share / (top_tail_share + min_core_share)
+            tail_total = min(tail_total, max_monotonic_tail)
+
+    core_total = available - tail_total
     taxa_entries: list[dict] = []
 
-    for r in core:
-        weight = (r["median"] if r["median"] > 0 else r["mean"]) / core_raw_sum
+    for r, raw_w in zip(core, core_raw_weights):
+        rel = round((raw_w / core_raw_sum) * core_total, 10)
+        if rel <= 0.0:
+            continue
         taxa_entries.append(
             {
                 "name": r["name"],
@@ -169,7 +187,7 @@ def build_consensus_recipe(
                 "rank": "species" if r["rank"] == "S" else r["rank"],
                 "kingdom": r["kingdom"],
                 "nucleic_acid": DEFAULT_NUCLEIC_ACID[molecule_type],
-                "relative_abundance": round(weight * core_total, 8),
+                "relative_abundance": rel,
                 "abundance_range": [round(r["q25"], 6), round(r["q75"], 6)],
                 "role": "baseline",
                 "genome_policy": "reference_or_representative",
@@ -188,6 +206,9 @@ def build_consensus_recipe(
         zipf_weights = [1.0 / ((i + 1) ** 1.2) for i in range(len(tail_candidates))]
         zipf_sum = sum(zipf_weights)
         for r, w in zip(tail_candidates, zipf_weights):
+            rel = round((w / zipf_sum) * tail_total, 10)
+            if rel <= 0.0:
+                continue
             taxa_entries.append(
                 {
                     "name": r["name"],
@@ -195,7 +216,7 @@ def build_consensus_recipe(
                     "rank": "species" if r["rank"] == "S" else r["rank"],
                     "kingdom": r["kingdom"],
                     "nucleic_acid": DEFAULT_NUCLEIC_ACID[molecule_type],
-                    "relative_abundance": round((w / zipf_sum) * tail_total, 8),
+                    "relative_abundance": rel,
                     "role": "baseline",
                     "genome_policy": "reference_or_representative",
                     "evidence": [
@@ -212,12 +233,12 @@ def build_consensus_recipe(
 
     # Absorb any tiny floating-point rounding drift into the most abundant baseline taxon.
     drift = 1.0 - sum(t["relative_abundance"] for t in taxa_entries)
-    taxa_entries[0]["relative_abundance"] = round(taxa_entries[0]["relative_abundance"] + drift, 8)
+    taxa_entries[0]["relative_abundance"] = round(taxa_entries[0]["relative_abundance"] + drift, 10)
 
     kingdom_fractions: dict[str, float] = {}
     for t in taxa_entries:
         kingdom_fractions[t["kingdom"]] = round(
-            kingdom_fractions.get(t["kingdom"], 0.0) + t["relative_abundance"], 8
+            kingdom_fractions.get(t["kingdom"], 0.0) + t["relative_abundance"], 10
         )
 
     preset = BIOME_PRESETS.get(biome_key.lower())
@@ -250,7 +271,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--reports", type=Path, nargs="+", required=True, help="Parsed report TSVs from parse_reports.py.")
     parser.add_argument("--biome", required=True, help="Biome preset key or label (such as wastewater).")
     parser.add_argument("--molecule", required=True, choices=("dna", "rna"), help="Nucleic acid type.")
-    parser.add_argument("--top-n", type=int, default=30, help="Max core taxa to retain.")
+    parser.add_argument(
+        "--top-n",
+        type=int,
+        default=0,
+        help="Optional cap on core taxa to retain (0 = uncapped, retain all qualifying taxa).",
+    )
     parser.add_argument("--min-prevalence", type=float, default=0.2, help="Min fraction of runs for core taxa.")
     parser.add_argument("--rare-tail-taxa", type=int, default=0, help="Optional number of rare-tail taxa.")
     parser.add_argument("--rare-tail-fraction", type=float, default=0.05, help="Total fraction for rare tail.")
