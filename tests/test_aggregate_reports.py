@@ -93,6 +93,26 @@ class TestAggregateReports(unittest.TestCase):
         by_taxid = {t.taxid: t.relative_abundance for t in recipe.taxa}
         self.assertLessEqual(by_taxid[2495430], by_taxid[215221] + 1e-9)
 
+    def test_taxa_sorted_descending_and_exclude_taxid_works(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            p1 = Path(tmpdir) / "r1.tsv"
+            p2 = Path(tmpdir) / "r2.tsv"
+            p1.write_text(RUN_1, encoding="utf-8")
+            p2.write_text(RUN_2, encoding="utf-8")
+            recipe = build_consensus_recipe(
+                [p1, p2],
+                biome_key="seawater",
+                molecule_type="rna",
+                top_n=0,
+                min_prevalence=0.5,
+                exclude_taxids={562},
+            )
+
+        taxids = [t.taxid for t in recipe.taxa]
+        self.assertNotIn(562, taxids)
+        abunds = [t.relative_abundance for t in recipe.taxa]
+        self.assertEqual(abunds, sorted(abunds, reverse=True))
+
 
 if __name__ == "__main__":
     unittest.main()

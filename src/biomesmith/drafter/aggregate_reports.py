@@ -110,13 +110,18 @@ def build_consensus_recipe(
     rare_tail_taxa: int = 0,
     rare_tail_fraction: float = 0.05,
     spike_ins: list[dict] | None = None,
+    estimator: str = "mean",
+    exclude_taxids: set[int] | None = None,
 ) -> BiomeRecipe:
     """Summarise multi-run reports into a validated BiomeRecipe with optional rare tail and spike-ins.
 
     Set top_n=0 (the default) to keep every taxon passing min_prevalence without capping.
+    Uses a single consistent cross-run estimator ('mean' pooled fraction or 'median').
     """
     if molecule_type not in ("dna", "rna"):
         raise ValueError(f"molecule_type must be 'dna' or 'rna' (got '{molecule_type}').")
+    if estimator not in ("mean", "median"):
+        raise ValueError(f"estimator must be 'mean' or 'median' (got '{estimator}').")
     sample_ids, taxa_stats = load_tidy_reports(report_paths)
     if not sample_ids or not taxa_stats:
         raise ValueError("No classified taxa found across the provided reports.")
@@ -124,7 +129,7 @@ def build_consensus_recipe(
     n_samples = len(sample_ids)
     assay_type = "shotgun_dna" if molecule_type == "dna" else "metatranscriptome_rna"
     spike_list = list(spike_ins or [])
-    spike_taxids = {s["taxid"] for s in spike_list}
+    excluded = set(exclude_taxids or ()) | {s["taxid"] for s in spike_list}
     spike_total = sum(s["relative_abundance"] for s in spike_list)
     if spike_total >= 1.0:
         raise ValueError(f"Total spike-in abundance ({spike_total}) must be < 1.0.")
@@ -132,33 +137,37 @@ def build_consensus_recipe(
     # Compute cross-run summary stats (zero-padded for samples where a taxon was absent).
     ranked: list[dict] = []
     for entry in taxa_stats.values():
-        if entry["taxid"] in spike_taxids:
+        if entry["taxid"] in excluded:
             continue
         vals = sorted(entry["by_sample"].get(sid, 0.0) for sid in sample_ids)
         prevalence = sum(1 for v in vals if v > 0.0) / n_samples
+        med = median(vals)
+        avg = sum(vals) / n_samples
+        score = avg if estimator == "mean" else med
         ranked.append(
             {
                 **entry,
-                "median": median(vals),
-                "mean": sum(vals) / n_samples,
+                "median": med,
+                "mean": avg,
+                "score": score,
                 "q25": quantile(vals, 0.25),
                 "q75": quantile(vals, 0.75),
                 "prevalence": prevalence,
             }
         )
 
-    ranked.sort(key=lambda r: (r["median"], r["mean"]), reverse=True)
-    qualifying = [r for r in ranked if r["prevalence"] >= min_prevalence]
+    ranked.sort(key=lambda r: (r["score"], r["mean"]), reverse=True)
+    qualifying = [r for r in ranked if r["prevalence"] >= min_prevalence and r["score"] > 0.0]
     core = qualifying[:top_n] if top_n > 0 else qualifying
     if not core:
-        core = ranked[:top_n] if top_n > 0 else ranked
+        core = [r for r in ranked if r["mean"] > 0.0][: top_n or None]
 
     core_taxids = {r["taxid"] for r in core}
     tail_candidates = [r for r in ranked if r["taxid"] not in core_taxids][:rare_tail_taxa]
 
     # Allocate probability mass cleanly: spike_total + tail_total + core_total == 1.0.
     available = 1.0 - spike_total
-    core_raw_weights = [r["median"] if r["median"] > 0 else r["mean"] for r in core]
+    core_raw_weights = [r["score"] if r["score"] > 0 else r["mean"] for r in core]
     core_raw_sum = sum(core_raw_weights)
     tail_total = min(rare_tail_fraction, available * 0.5) if tail_candidates else 0.0
 
@@ -229,6 +238,7 @@ def build_consensus_recipe(
                 }
             )
 
+    taxa_entries.sort(key=lambda t: t["relative_abundance"], reverse=True)
     taxa_entries.extend(spike_list)
 
     # Absorb any tiny floating-point rounding drift into the most abundant baseline taxon.
@@ -281,6 +291,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--rare-tail-taxa", type=int, default=0, help="Optional number of rare-tail taxa.")
     parser.add_argument("--rare-tail-fraction", type=float, default=0.05, help="Total fraction for rare tail.")
     parser.add_argument(
+        "--estimator",
+        choices=("mean", "median"),
+        default="mean",
+        help="Consistent cross-run abundance estimator ('mean' pooled fraction or 'median').",
+    )
+    parser.add_argument(
+        "--exclude-taxid",
+        type=int,
+        action="append",
+        default=[],
+        help="Optional NCBI TaxID to exclude (repeatable, such as 9606 for non-human RNA cross-hits).",
+    )
+    parser.add_argument(
         "--spike-in",
         action="append",
         default=[],
@@ -302,6 +325,8 @@ def main(argv: list[str] | None = None) -> None:
         rare_tail_taxa=args.rare_tail_taxa,
         rare_tail_fraction=args.rare_tail_fraction,
         spike_ins=spike_ins,
+        estimator=args.estimator,
+        exclude_taxids=set(args.exclude_taxid),
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
