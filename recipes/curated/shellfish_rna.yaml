@@ -1,0 +1,6566 @@
+schema_version: '0.1'
+metadata:
+  name: shellfish_rna_consensus_10runs
+  description: Empirical RNA consensus biome pooled across 10 runs (556 core, 0 rare-tail,
+    0 spike-ins).
+  created_by: biomesmith.drafter.aggregate_reports
+  draft_mode: empirical_mgnify
+biome:
+  label: Bivalve shellfish digestive tissue
+  envo_id: ENVO:01000254
+  mgnify_lineage: root:Host-associated:Mollusca
+  sample_matrix: rna_pooled_empirical
+  notes: ''
+kingdom_fractions:
+  host_or_eukaryote: 0.5884363795
+  fungi: 0.2150411899
+  bacteria: 0.1953658116
+  viruses: 0.0008995926
+  archaea: 0.0002570264
+taxa:
+- name: Crassostrea gigas
+  taxid: 29159
+  rank: species
+  kingdom: host_or_eukaryote
+  nucleic_acid: dsDNA
+  relative_abundance: 0.4609898089
+  role: host_background
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_pluspfp_10runs
+    assay_type: metatranscriptome_rna
+    note: Conserved bivalve eukaryotic transcripts cross-mapped to human/plant PlusPFP-16
+      references collapsed to Crassostrea gigas host background.
+- name: Henningerozyma blattae
+  taxid: 1071379
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.1938493581
+  abundance_range:
+  - 4.9e-05
+  - 0.006849
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 100% across 10 runs.
+- name: Cryptomonas paramecium
+  taxid: 2898
+  rank: species
+  kingdom: host_or_eukaryote
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.1274465706
+  abundance_range:
+  - 0.0
+  - 0.000138
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Corynebacterium canis
+  taxid: 679663
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0436559444
+  abundance_range:
+  - 0.0
+  - 0.000321
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Luteimonas fraxinea
+  taxid: 2901869
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0293781245
+  abundance_range:
+  - 0.0
+  - 0.000162
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Vibrio aestuarianus
+  taxid: 28171
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0277331551
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Mycobacterium canetti
+  taxid: 78331
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0215645201
+  abundance_range:
+  - 0.0
+  - 0.000919
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Buchnera aphidicola
+  taxid: 9
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.015395885
+  abundance_range:
+  - 0.0
+  - 0.00025
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Coccidioides posadasii
+  taxid: 199306
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0102039505
+  abundance_range:
+  - 5.0e-06
+  - 0.000756
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 80% across 10 runs.
+- name: Neptuniibacter marinus
+  taxid: 1806670
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0076850912
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Cryptococcus neoformans
+  taxid: 5207
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0070168224
+  abundance_range:
+  - 2.0e-06
+  - 0.000473
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 70% across 10 runs.
+- name: Pleurocapsa sp. FMAR1
+  taxid: 3040204
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0060658245
+  abundance_range:
+  - 0.0
+  - 0.000123
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Halomonas sp. JS92-SW72
+  taxid: 2306583
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0036369244
+  abundance_range:
+  - 0.0
+  - 0.000183
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Pseudomonas brenneri
+  taxid: 129817
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0026730752
+  abundance_range:
+  - 0.0
+  - 0.000168
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sphingobium sp. AntQ-1
+  taxid: 2930091
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0026602239
+  abundance_range:
+  - 0.0
+  - 2.7e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Chryseobacterium indologenes
+  taxid: 253
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0023132381
+  abundance_range:
+  - 0.0
+  - 0.00012
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Acinetobacter johnsonii
+  taxid: 40214
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0014136455
+  abundance_range:
+  - 0.0
+  - 3.6e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sphingobium sp. YG1
+  taxid: 2082188
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0013879429
+  abundance_range:
+  - 0.0
+  - 2.1e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Calothrix sp. 336/3
+  taxid: 1337936
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0011180651
+  abundance_range:
+  - 1.0e-06
+  - 7.1e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 70% across 10 runs.
+- name: Lewinella sp. LCG006
+  taxid: 3231911
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0010152545
+  abundance_range:
+  - 0.0
+  - 5.3e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Rubivirus ruteetense
+  taxid: 2846072
+  rank: species
+  kingdom: viruses
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0008995926
+  abundance_range:
+  - 0.0
+  - 4.3e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Chryseobacterium gallinarum
+  taxid: 1324352
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0008867413
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Neurospora crassa
+  taxid: 5141
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0007196741
+  abundance_range:
+  - 0.0
+  - 4.3e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Massilia oculi
+  taxid: 945844
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0006682688
+  abundance_range:
+  - 0.0
+  - 5.1e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas sp. OIL-1
+  taxid: 2706126
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0006554175
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Colwellia sp. 20A7
+  taxid: 2689569
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0005526069
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Escherichia coli
+  taxid: 562
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0005269042
+  abundance_range:
+  - 0.0
+  - 7.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Bdellovibrio bacteriovorus
+  taxid: 959
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0005012016
+  abundance_range:
+  - 0.0
+  - 7.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Arcobacter roscoffensis
+  taxid: 2961520
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0004626476
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Chlamydia psittaci
+  taxid: 83554
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.000436945
+  abundance_range:
+  - 0.0
+  - 1.9e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Fluviicola taffensis
+  taxid: 191579
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0004240937
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Enterobacter hormaechei
+  taxid: 158836
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.000359837
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Bodocaedibacter vickermanii
+  taxid: 2741701
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0003469857
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas aeruginosa
+  taxid: 287
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0003341344
+  abundance_range:
+  - 1.0e-06
+  - 1.9e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 70% across 10 runs.
+- name: Aspergillus fumigatus
+  taxid: 746128
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0003084318
+  abundance_range:
+  - 0.0
+  - 1.4e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 60% across 10 runs.
+- name: Stenotrophomonas maltophilia
+  taxid: 40324
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002955804
+  abundance_range:
+  - 0.0
+  - 1.9e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Pragia fontium
+  taxid: 82985
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002698778
+  abundance_range:
+  - 0.0
+  - 1.1e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Blattabacterium cuenoti
+  taxid: 1653831
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002570265
+  abundance_range:
+  - 0.0
+  - 1.6e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Candidatus Leptofilum sp.
+  taxid: 3241576
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002570265
+  abundance_range:
+  - 0.0
+  - 1.5e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Massilia sp. NP310
+  taxid: 2861282
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002570265
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Yimella sp. cx-51
+  taxid: 2770551
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002570265
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Salmonella enterica
+  taxid: 28901
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002441751
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Colwellia sp. M166
+  taxid: 2583805
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002441751
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Malassezia japonica
+  taxid: 223818
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002313238
+  abundance_range:
+  - 0.0
+  - 1.6e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 60% across 10 runs.
+- name: Alternaria dauci
+  taxid: 48095
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002313238
+  abundance_range:
+  - 1.0e-06
+  - 1.2e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 70% across 10 runs.
+- name: Hyphomonas sp. FCG-A18
+  taxid: 3080019
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002313238
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Waddlia chondrophila
+  taxid: 71667
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002184725
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Marasmius oreades
+  taxid: 181124
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002184725
+  abundance_range:
+  - 0.0
+  - 8.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 60% across 10 runs.
+- name: Achromobacter sp. AONIH1
+  taxid: 1758194
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002056212
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas fluorescens
+  taxid: 294
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002056212
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Croceimicrobium hydrocarbonivorans
+  taxid: 2761580
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002056212
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Aureispira anguillae
+  taxid: 2864201
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0002056212
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudophaeobacter sp. TrK17
+  taxid: 2815167
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001927698
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Klebsiella pneumoniae
+  taxid: 573
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001799185
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Psychrosphaera aestuarii
+  taxid: 1266052
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001799185
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sulfidibacter corallicola
+  taxid: 2818388
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001799185
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Rhodococcus qingshengii
+  taxid: 334542
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001799185
+  abundance_range:
+  - 0.0
+  - 1.2e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Acinetobacter baumannii
+  taxid: 470
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001670672
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Candidatus Nitrospira neomarina
+  taxid: 3020899
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001670672
+  abundance_range:
+  - 0.0
+  - 1.2e-05
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Naumovozyma castellii
+  taxid: 27288
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001670672
+  abundance_range:
+  - 1.0e-06
+  - 8.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 70% across 10 runs.
+- name: Psilocybe cubensis
+  taxid: 181762
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001670672
+  abundance_range:
+  - 0.0
+  - 8.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 60% across 10 runs.
+- name: Microbacterium sp. TPU 3598
+  taxid: 1938334
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001670672
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Hydrogenophaga crassostreae
+  taxid: 1763535
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001542159
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Urechidicola croceus
+  taxid: 1850246
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001542159
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Coralliovum pocilloporae
+  taxid: 3066369
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001542159
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Nitrosospira multiformis
+  taxid: 1231
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001542159
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Arcticibacterium luteifluviistationis
+  taxid: 1784714
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001542159
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Alkaliphilus metalliredigens
+  taxid: 208226
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001542159
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas hygromyciniae
+  taxid: 2812000
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001413646
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Paraglaciecola sp. L3A3
+  taxid: 2686358
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001413646
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Rhabdochlamydiaceae symbiont of Dictyostelium giganteum
+  taxid: 3342349
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001413646
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Rhodococcoides fascians
+  taxid: 1828
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001413646
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Luteimonas chenhongjianii
+  taxid: 2006110
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Colwellia sp. MT41
+  taxid: 58049
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Algimonas porphyrae
+  taxid: 1128113
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Aspergillus chevalieri
+  taxid: 182096
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sphingomonas sanguinis
+  taxid: 33051
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Telmatocola sphagniphila
+  taxid: 1123043
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Nitrosopumilus oxyclinae
+  taxid: 1959104
+  rank: species
+  kingdom: archaea
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001285132
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Candidozyma auris
+  taxid: 498019
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Aspergillus nidulans
+  taxid: 162425
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 60% across 10 runs.
+- name: Luteimonas sp. WGS1318
+  taxid: 3366815
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas putida
+  taxid: 303
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Photobacterium damselae
+  taxid: 38293
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Agarivorans aestuarii
+  taxid: 1563703
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Colwellia psychrerythraea
+  taxid: 28229
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Sphingomonas parapaucimobilis
+  taxid: 28213
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Lentilitoribacter sp. Alg239-R112
+  taxid: 2305987
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Hyphomonas sp. Mor2
+  taxid: 1906738
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Lacibacter sediminis
+  taxid: 2760713
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Saltatorellus ferox
+  taxid: 2528018
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 9.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Haliangium ochraceum
+  taxid: 80816
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Gloeomargarita lithophora
+  taxid: 1188228
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Euzebya pacifica
+  taxid: 1608957
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Colletotrichum higginsianum
+  taxid: 80884
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Myxococcus fulvus
+  taxid: 33
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001156619
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas sp. S150
+  taxid: 2559074
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas sp. FP833
+  taxid: 2954102
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Rhizophagus irregularis
+  taxid: 588596
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 7.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Ustilaginoidea virens
+  taxid: 1159556
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 7.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Luteimonas sp. S4-F44
+  taxid: 2925842
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Xylella fastidiosa
+  taxid: 2371
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Stutzerimonas stutzeri
+  taxid: 316
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Litorilituus sediminis
+  taxid: 718192
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Cognatishimia activa
+  taxid: 1715691
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Nitrospina watsonii
+  taxid: 1323948
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Brevefilum fermentans
+  taxid: 1986204
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sporisorium graminicola
+  taxid: 280036
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Akanthomyces muscarius
+  taxid: 2231603
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Microbacterium sp. 4R-513
+  taxid: 2567934
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 0.0001028106
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Aquimarina sp. AD10
+  taxid: 1714849
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Eremothecium cymbalariae
+  taxid: 45285
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 50% across 10 runs.
+- name: Mesorhizobium sp. C395A
+  taxid: 2956832
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Pseudomonas saudiphocaensis
+  taxid: 1499686
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio sp. B1FLJ16
+  taxid: 2751178
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Colwellia sp. PAMC 20917
+  taxid: 1816218
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingorhabdus sp. M41
+  taxid: 1806885
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sulfitobacter faviae
+  taxid: 1775881
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Fuerstiella marisgermanici
+  taxid: 1891926
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 6.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Phototrophicus methaneseepsis
+  taxid: 2710758
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Candidatus Hepatoplasma crinochetorum
+  taxid: 295596
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 8.99593e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aquisalinus flavus
+  taxid: 1526572
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Flavobacterium sp. NG2
+  taxid: 3097547
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Puccinia triticina
+  taxid: 208348
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Adhaeretor mobilis
+  taxid: 1930276
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Xanthomonas albilineans
+  taxid: 29447
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Paracoccus tegillarcae
+  taxid: 1529068
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Flavobacterium agricola
+  taxid: 2870839
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flavivirga eckloniae
+  taxid: 1803846
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Leptolyngbya sp. O-77
+  taxid: 1080068
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Microbacterium oxydans
+  taxid: 82380
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Psychromonas sp. KJ10-10
+  taxid: 3391823
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Polaribacter huanghezhanensis
+  taxid: 1354726
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mycolicibacterium monacense
+  taxid: 85693
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 7.71079e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Moraxella sp. K1664
+  taxid: 2780077
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Marinifilum fragile
+  taxid: 570161
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aciduliprofundum sp. MAR08-339
+  taxid: 673860
+  rank: species
+  kingdom: archaea
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Desulfosporosinus youngiae
+  taxid: 339862
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Fusobacterium ulcerans
+  taxid: 861
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sphingobacterium spiritivorum
+  taxid: 258
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Xanthomonas campestris
+  taxid: 339
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Acinetobacter lanii
+  taxid: 2715163
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Serratia symbiotica
+  taxid: 138074
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Morganella morganii
+  taxid: 582
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Vibrio parahaemolyticus
+  taxid: 670
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio cholerae
+  taxid: 666
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flocculibacter collagenilyticus
+  taxid: 2744479
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Woeseia oceani
+  taxid: 1548547
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingomonas paucimobilis
+  taxid: 13689
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pikeienuella piscinae
+  taxid: 2748098
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pararhizobium sp. IMCC21322
+  taxid: 3067903
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Rhizobium sp. 11515TR
+  taxid: 2028343
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Oceanicaulis alexandrii
+  taxid: 153233
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudemcibacter aquimaris
+  taxid: 2857064
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Parvicella tangerina
+  taxid: 2829795
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Neolewinella sp.
+  taxid: 2993543
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Ekhidna sp.
+  taxid: 2608089
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Rubrivirga sp.
+  taxid: 1885344
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Synechococcus sp. JA-2-3B'a(2-13)
+  taxid: 321332
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Altericista sp. CCNU0014
+  taxid: 3082949
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Arthrobacter agilis
+  taxid: 37921
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Bacillus pseudomycoides
+  taxid: 64104
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Lysinibacillus pakistanensis
+  taxid: 759811
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Lentilactobacillus hilgardii
+  taxid: 1588
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Clostridium perfringens
+  taxid: 1502
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aspergillus puulaauensis
+  taxid: 1220207
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Cryptococcus deuterogattii
+  taxid: 1859096
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Bacteriovorax stolpii
+  taxid: 960
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aliamphritea ceti
+  taxid: 1524258
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Oceanicoccus sagamiensis
+  taxid: 716816
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Chryseobacterium glaciei
+  taxid: 1685010
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Staphylococcus pseudintermedius
+  taxid: 283734
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mycoplasmopsis felis
+  taxid: 33923
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Brettanomyces nanus
+  taxid: 13502
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pectobacterium cacticida
+  taxid: 69221
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Candidatus Pelagibacter sp. Uisw_121
+  taxid: 3230987
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 6.42566e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Bacteroides salyersiae
+  taxid: 291644
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Arcobacter peruensis
+  taxid: 2320140
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Halarcobacter sp.
+  taxid: 2321133
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Poseidonibacter lekithochrous
+  taxid: 1904463
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Metamycoplasma orale
+  taxid: 2121
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Fervidobacterium ngatamarikiense
+  taxid: 3389972
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Pseudomonas sp. PDNC002
+  taxid: 2811422
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sinorhizobium meliloti
+  taxid: 382
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flavobacterium sp. M31R6
+  taxid: 2739062
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Clostridium pasteurianum
+  taxid: 1501
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sporomusa silvacetica
+  taxid: 55504
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Nakaseomyces glabratus
+  taxid: 5478
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Lodderomyces elongisporus
+  taxid: 36914
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas fragi
+  taxid: 296
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas lactis
+  taxid: 1615674
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Candidatus Pseudomonas adelgestsugas
+  taxid: 1302376
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Enterobacter asburiae
+  taxid: 61645
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Salinicola endophyticus
+  taxid: 1949083
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Marinomonas algicola
+  taxid: 2773454
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Neptunomonas japonica
+  taxid: 417574
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Brumicola nitratireducens
+  taxid: 300231
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Ningiella sp. W23
+  taxid: 3023715
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Piscirickettsia salmonis
+  taxid: 1238
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Thioalkalivibrio sp. K90mix
+  taxid: 396595
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Bibersteinia trehalosi
+  taxid: 47735
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Paracoccus contaminans
+  taxid: 1945662
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Phaeomarinobacter ectocarpi
+  taxid: 1458461
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Flavobacterium columnare
+  taxid: 996
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flavobacterium sp. N1719
+  taxid: 2885633
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Rhodocytophaga rosea
+  taxid: 2704465
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Gaopeijia maritima
+  taxid: 3119007
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mucisphaera calidilacus
+  taxid: 2527982
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Lentisphaera profundi
+  taxid: 1658616
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Nannocystis punicea
+  taxid: 2995304
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Thermotomaculum hydrothermale
+  taxid: 981385
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pleurocapsa sp. PCC 7327
+  taxid: 118163
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Synechococcus sp. JA-3-3Ab
+  taxid: 321327
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Bacillus licheniformis
+  taxid: 1402
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Paenibacillus sp. FSL R7-0331
+  taxid: 1536773
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Candidatus Promineifilum breve
+  taxid: 1806508
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Puccinia striiformis
+  taxid: 27350
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio harveyi
+  taxid: 669
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Colwellia sp. PAMC 21821
+  taxid: 1816219
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Paracrocinitomix mangrovi
+  taxid: 2862509
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Maioricimonas rarisocia
+  taxid: 2528026
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudolysobacter antarcticus
+  taxid: 2511995
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Microbacterium sp. KUDC0406
+  taxid: 2909588
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Enterococcus faecium
+  taxid: 1352
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 4.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 40% across 10 runs.
+- name: Fusarium oxysporum
+  taxid: 5507
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Flavobacterium marginilacus
+  taxid: 3003256
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 5.14053e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candida orthopsilosis
+  taxid: 273371
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Bordetella hinzii
+  taxid: 103855
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: uncultured Acetobacteroides sp.
+  taxid: 1760811
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Pelagisphaera phototrophica
+  taxid: 2684113
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mycobacterium sp. ITM-2016-00317
+  taxid: 2099694
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Ilumatobacter sp.
+  taxid: 1967498
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Vibrio bathopelagicus
+  taxid: 2777577
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Butyricimonas virosa
+  taxid: 544645
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Helicobacter pylori
+  taxid: 210
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Cryobacterium sp. LW097
+  taxid: 1978566
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Nocardiopsis sp. HUAS JQ3
+  taxid: 3061629
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Alicyclobacillus mengziensis
+  taxid: 2931921
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Eremothecium sinecaudum
+  taxid: 45286
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pyricularia pennisetigena
+  taxid: 1578925
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Kwoniella bestiolae
+  taxid: 324769
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Priestia aryabhattai
+  taxid: 412384
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Caldalkalibacillus thermarum
+  taxid: 296745
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Achromobacter xylosoxidans
+  taxid: 85698
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Nitrosopumilus adriaticus
+  taxid: 1580092
+  rank: species
+  kingdom: archaea
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Xanthomonas phaseoli
+  taxid: 1985254
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Lysobacter antibioticus
+  taxid: 84531
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Novilysobacter luteus
+  taxid: 2822368
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Dyella sp. GSA-30
+  taxid: 2994496
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas cedrina
+  taxid: 651740
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas mediterranea
+  taxid: 183795
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas saxonica
+  taxid: 2600598
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Enterobacter bugandensis
+  taxid: 881260
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Yersinia pestis
+  taxid: 632
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio splendidus
+  taxid: 29497
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Legionella polyplacis
+  taxid: 2005262
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Acidihalobacter ferrooxydans
+  taxid: 1765967
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Dongshaea marina
+  taxid: 2047966
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingomonas sp. SUN039
+  taxid: 2937787
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingomonas sp. R1
+  taxid: 399176
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingomonas xanthus
+  taxid: 2594473
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Hankyongella ginsenosidimutans
+  taxid: 1763828
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Roseovarius pelagicus
+  taxid: 2980108
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Tateyamaria sp. SN3-11
+  taxid: 3092147
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Amaricoccus sp. B4
+  taxid: 3368557
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Methylobacterium radiodurans
+  taxid: 2202828
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: endosymbiont of Acanthamoeba sp. UWC8
+  taxid: 86106
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Algihabitans albus
+  taxid: 2164067
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Kordiimonas sp. SCSIO 12610
+  taxid: 2829597
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Burkholderia thailandensis
+  taxid: 57975
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Arenibacter algicola
+  taxid: 616991
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flagellimonas aurea
+  taxid: 2915619
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Nonlabens dokdonensis
+  taxid: 328515
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aureibaculum algae
+  taxid: 2584122
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Psychroserpens ponticola
+  taxid: 2932268
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Owenweeksia hongkongensis
+  taxid: 253245
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Chondrinema litorale
+  taxid: 2994555
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Bacteroides helcogenes
+  taxid: 290053
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Porphyromonas sp. oral taxon 275
+  taxid: 712435
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Anseongella ginsenosidimutans
+  taxid: 496056
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Lignipirellula cremea
+  taxid: 2528010
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Limihaloglobus sulfuriphilus
+  taxid: 1851148
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Coraliomargarita algicola
+  taxid: 3092156
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Geotalea uraniireducens
+  taxid: 351604
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Acidobacterium capsulatum
+  taxid: 33075
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Moorena producens
+  taxid: 1155739
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Cutibacterium acnes
+  taxid: 1747
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Actinoplanes sp. NBC_00393
+  taxid: 2975953
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Bacillus subtilis
+  taxid: 1423
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Macrococcus equipercicus
+  taxid: 69967
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Streptococcus mutans
+  taxid: 1309
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Facklamia hominis
+  taxid: 178214
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mycoplasmoides fastidiosum
+  taxid: 92758
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Deinococcus radiophilus
+  taxid: 32062
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Kwoniella botswanensis
+  taxid: 1268659
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Rhizoctonia solani
+  taxid: 456999
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Malassezia restricta
+  taxid: 76775
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Poriferisodalis sp.
+  taxid: 3101277
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Ilumatobacter coccineus
+  taxid: 467094
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudohongiella spirulinae
+  taxid: 1249552
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Acinetobacter sp. XH1639
+  taxid: 3157368
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Sphingomonas panni
+  taxid: 237612
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sediminicola sp. YIK13
+  taxid: 1453352
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Fusarium poae
+  taxid: 36050
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Pseudomonas sp. FP453
+  taxid: 2954094
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Acinetobacter pittii
+  taxid: 48296
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Moraxella sp. FZFQ2102
+  taxid: 2953752
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Cellvibrio sp. PSBB006
+  taxid: 1987723
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Formosa sp. Hel3_A1_48
+  taxid: 1336795
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mangrovibacterium marinum
+  taxid: 1639118
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Streptococcus suis
+  taxid: 1307
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Clostridium estertheticum
+  taxid: 238834
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Athalassotoga saccharophila
+  taxid: 1441386
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Trichoderma atroviride
+  taxid: 63577
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Bradyrhizobium sp. Ash2021
+  taxid: 2954771
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flavobacterium acetivorans
+  taxid: 2893883
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Corallococcus coralloides
+  taxid: 184914
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Streptomyces sp. NBC_01232
+  taxid: 2903786
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Nocardia sp. NBC_01327
+  taxid: 2903593
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 3.8554e-05
+  abundance_range:
+  - 0.0
+  - 3.0e-06
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 30% across 10 runs.
+- name: Novosphingobium aromaticivorans
+  taxid: 48935
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Flammeovirga pectinis
+  taxid: 2494373
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio taketomensis
+  taxid: 2572923
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Ishikawella capsulata
+  taxid: 168169
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Planctopirus ephydatiae
+  taxid: 2528019
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Frigoriglobus tundricola
+  taxid: 2774151
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Arcobacter ellisii
+  taxid: 913109
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Virgibacillus sp. SK37
+  taxid: 403957
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mycoplasma anserisalpingitidis
+  taxid: 519450
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Williamsoniiplasma luminosum
+  taxid: 214888
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Mycoplasmopsis agalactiae
+  taxid: 2110
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Kribbella sp. NBC_00382
+  taxid: 2975967
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Clostridium botulinum
+  taxid: 1491
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pantoea alfalfae
+  taxid: 3074822
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Telluria mixta
+  taxid: 34071
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Chromobacterium violaceum
+  taxid: 536
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Nitratireductor thuwali
+  taxid: 2267699
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas rhodesiae
+  taxid: 76760
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas veronii
+  taxid: 76761
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas sp. BIOMIG1BAC
+  taxid: 1758730
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas sp. RSB 5.4
+  taxid: 3127459
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas sp. C27(2019)
+  taxid: 2604941
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas amygdali
+  taxid: 47877
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pseudomonas vanderleydeniana
+  taxid: 2745495
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Acinetobacter ursingii
+  taxid: 108980
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Enterobacter ludwigii
+  taxid: 299767
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Xenorhabdus doucetiae
+  taxid: 351671
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Dickeya sp. CFBP 1278
+  taxid: 1326753
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Marinobacterium iners
+  taxid: 48076
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Marinicella sp. W31
+  taxid: 3023713
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pokkaliibacter plantistimulans
+  taxid: 1635171
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio owensii
+  taxid: 696485
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vibrio vulnificus
+  taxid: 672
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Photobacterium profundum
+  taxid: 74109
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Moritella marina
+  taxid: 90736
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Coxiella endosymbiont of Amblyomma nuttalli
+  taxid: 2749996
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Paraluminiphilus aquimaris
+  taxid: 2518994
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Lonepinella sp. MS14436
+  taxid: 3003619
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aeromonas veronii
+  taxid: 654
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aeromonas hydrophila
+  taxid: 644
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Methylospira mobilis
+  taxid: 1808979
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingomonas sp. FARSPH
+  taxid: 2219696
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingomonas hengshuiensis
+  taxid: 1609977
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sulfitobacter mediterraneus
+  taxid: 83219
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Marivita sp.
+  taxid: 2003365
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Methylorubrum populi
+  taxid: 223967
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Hirschia baltica
+  taxid: 2724
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Anaplasma phagocytophilum
+  taxid: 948
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Roseococcus microcysteis
+  taxid: 2771361
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Hyphococcus formosus
+  taxid: 3143534
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Massilia litorea
+  taxid: 2769491
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Elizabethkingia anophelis
+  taxid: 1117645
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Sulfidibacterium hydrothermale
+  taxid: 2875962
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Stieleria marina
+  taxid: 1930275
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Rohdeia mirabilis
+  taxid: 2528008
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Chlorogloeopsis fritschii
+  taxid: 1124
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Rhodococcus sp. M8-20
+  taxid: 3058375
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Brevibacterium oceani
+  taxid: 358099
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Bifidobacterium breve
+  taxid: 1685
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Candidatus Poriferisocius sp.
+  taxid: 3101276
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Enterococcus cecorum
+  taxid: 44008
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Deinococcus sp. KNUC1210
+  taxid: 2917691
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pyrenophora tritici-repentis
+  taxid: 45151
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Methanobrevibacter millerae
+  taxid: 230361
+  rank: species
+  kingdom: archaea
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Streptococcus anginosus
+  taxid: 1328
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Chthonomonas calidirosea
+  taxid: 454171
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Citrobacter pasteurii
+  taxid: 1563222
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Sphingobium yanoikuyae
+  taxid: 13690
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Nitrosomonas eutropha
+  taxid: 916
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Winogradskyella sp. HaHa_3_26
+  taxid: 2749995
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Seonamhaeicola sp. ML3
+  taxid: 2937786
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Reichenbachiella agarivorans
+  taxid: 2979464
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Roseibacillus persicicus
+  taxid: 454148
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Kwoniella shandongensis
+  taxid: 1734106
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Idiomarina loihiensis
+  taxid: 135577
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Neptunomonas phycophila
+  taxid: 1572645
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Maribacter sp. R77961
+  taxid: 3093871
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pontibacter sp. G13
+  taxid: 3074898
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Aurantibacillus circumpalustris
+  taxid: 3036359
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Tuwongella immobilis
+  taxid: 692036
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Staphylococcus epidermidis
+  taxid: 1282
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Brettanomyces bruxellensis
+  taxid: 5007
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Torulaspora globosa
+  taxid: 48254
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Vanrija pseudolonga
+  taxid: 143232
+  rank: species
+  kingdom: fungi
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Pedobacter cryoconitis
+  taxid: 188932
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Ureibacillus chungkukjangi
+  taxid: 1202712
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Streptococcus sp. Marseille-Q3533
+  taxid: 2759692
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Glaesserella parasuis
+  taxid: 738
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+- name: Caloramator sp. E03
+  taxid: 2576307
+  rank: species
+  kingdom: bacteria
+  nucleic_acid: ssRNA+
+  relative_abundance: 2.57026e-05
+  abundance_range:
+  - 0.0
+  - 0.0
+  role: baseline
+  genome_policy: reference_or_representative
+  accessions: []
+  evidence:
+  - source_id: pooled_kraken2_or_mmseqs2_10runs
+    assay_type: metatranscriptome_rna
+    note: Prevalence 20% across 10 runs.
+library_prep:
+  molecule_target: rna_cDNA
+  fragmentation:
+    model: lognormal
+    mean_bp: 350
+    sd_bp: 100
+    min_bp: 50
+  rna_degradation_index: 0.0
+  host_depletion_efficiency: 0.0
+  amplification:
+    method: none
+    cycles: 0
+    gc_bias_strength: 0.0
+    chimera_rate: 0.0
+simulation:
+  platform: illumina
+  backend: insilicoseq
+  model_profile: novaseq
+  total_reads: 100000
+  seed: 42
