@@ -19,6 +19,7 @@ import argparse
 import csv
 import os
 import re
+import time
 from pathlib import Path
 
 import httpx
@@ -254,6 +255,40 @@ def fetch_ena_runs_for_study(
     return runs
 
 
+def _ncbi_request(
+    client: httpx.Client,
+    method: str,
+    url: str,
+    payload: dict[str, str | int],
+    *,
+    max_retries: int = 5,
+    base_backoff: float = 1.0,
+) -> httpx.Response:
+    """Send an NCBI E-utilities request with automatic retry on 429/5xx throttling."""
+    req_payload = dict(payload)
+    if api_key := os.environ.get("NCBI_API_KEY", "").strip():
+        req_payload["api_key"] = api_key
+
+    for attempt in range(max_retries + 1):
+        if method == "POST":
+            response = client.post(url, data=req_payload)
+        else:
+            response = client.get(url, params=req_payload)
+
+        if response.status_code not in {429, 500, 502, 503, 504} or attempt == max_retries:
+            response.raise_for_status()
+            return response
+
+        retry_after = response.headers.get("Retry-After", "").strip()
+        try:
+            delay = float(retry_after) if retry_after else base_backoff * (2**attempt)
+        except ValueError:
+            delay = base_backoff * (2**attempt)
+        time.sleep(max(delay, 0.0))
+
+    raise RuntimeError("Unreachable retry loop exit.")
+
+
 def fetch_sra_runs_by_keyword(
     client: httpx.Client,
     search_phrase: str,
@@ -263,10 +298,14 @@ def fetch_sra_runs_by_keyword(
     max_runs_per_study: int = 10,
     min_reads: int = 250_000,
     max_scan: int = 80,
+    request_delay: float | None = None,
 ) -> tuple[int, list[dict[str, str]]]:
     """Query NCBI SRA by exact phrase for specific niches (such as milk kefir or water kefir)."""
     if molecule_type not in MOLECULE_TO_SRA_FILTER:
         raise ValueError(f"molecule_type must be 'dna' or 'rna' (got '{molecule_type}').")
+
+    has_key = bool(os.environ.get("NCBI_API_KEY", "").strip())
+    delay = (0.12 if has_key else 0.4) if request_delay is None else request_delay
 
     term = f'"{search_phrase}" AND {MOLECULE_TO_SRA_FILTER[molecule_type]}'
     params: dict[str, str | int] = {
@@ -275,11 +314,7 @@ def fetch_sra_runs_by_keyword(
         "retmode": "json",
         "retmax": max_scan,
     }
-    if api_key := os.environ.get("NCBI_API_KEY", "").strip():
-        params["api_key"] = api_key
-
-    sr = client.get(NCBI_ESEARCH_URL, params=params)
-    sr.raise_for_status()
+    sr = _ncbi_request(client, "GET", NCBI_ESEARCH_URL, params)
     esearch = sr.json().get("esearchresult", {})
     total_count = int(esearch.get("count", 0))
     uids = esearch.get("idlist") or []
@@ -292,16 +327,15 @@ def fetch_sra_runs_by_keyword(
     source_label = "METAGENOMIC" if molecule_type == "dna" else "METATRANSCRIPTOMIC"
     strategy_label = "WGS" if molecule_type == "dna" else "RNA-SEQ"
 
-    # Fetch esummary in chunks of 40 UIDs to stay within URL length limits.
-    for offset in range(0, len(uids), 40):
+    # Fetch esummary via POST in chunks of 150 UIDs to minimise E-utilities calls and avoid 429s.
+    for offset in range(0, len(uids), 150):
         if len(runs) >= max_runs:
             break
-        chunk = uids[offset : offset + 40]
-        sum_params: dict[str, str] = {"db": "sra", "id": ",".join(chunk), "retmode": "json"}
-        if api_key := os.environ.get("NCBI_API_KEY", "").strip():
-            sum_params["api_key"] = api_key
-        er = client.get(NCBI_ESUMMARY_URL, params=sum_params)
-        er.raise_for_status()
+        if delay > 0:
+            time.sleep(delay)
+        chunk = uids[offset : offset + 150]
+        sum_payload: dict[str, str | int] = {"db": "sra", "id": ",".join(chunk), "retmode": "json"}
+        er = _ncbi_request(client, "POST", NCBI_ESUMMARY_URL, sum_payload)
         result_map = er.json().get("result", {})
 
         for uid in chunk:

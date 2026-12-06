@@ -135,11 +135,48 @@ class TestMGnifyExplorer(unittest.TestCase):
                 molecule_type="dna",
                 biome_label="milk_kefir",
                 min_reads=250_000,
+                request_delay=0.0,
             )
 
         self.assertEqual(total, 2)
         self.assertEqual([r["run_accession"] for r in runs], ["ERR17219036"])
         self.assertEqual(runs[0]["study_accession"], "ERP192506")
+
+    def test_fetch_sra_runs_retries_after_429(self) -> None:
+        attempts = {"esummary": 0}
+        esearch_json = {"esearchresult": {"count": "1", "idlist": ["101"]}}
+        esummary_json = {
+            "result": {
+                "101": {
+                    "expxml": '<Study acc="SRP465618"/><Bioproject>PRJNA1</Bioproject><Platform>ILLUMINA</Platform>',
+                    "runs": '<Run acc="SRR26348135" total_spots="3000000"/>',
+                }
+            }
+        }
+
+        def mock_handler(request: httpx.Request) -> httpx.Response:
+            if "esearch.fcgi" in str(request.url):
+                return httpx.Response(200, json=esearch_json)
+            if "esummary.fcgi" in str(request.url):
+                attempts["esummary"] += 1
+                if attempts["esummary"] == 1:
+                    return httpx.Response(429, headers={"Retry-After": "0"})
+                return httpx.Response(200, json=esummary_json)
+            return httpx.Response(404)
+
+        with httpx.Client(transport=httpx.MockTransport(mock_handler)) as client:
+            total, runs = fetch_sra_runs_by_keyword(
+                client,
+                search_phrase="water kefir",
+                molecule_type="dna",
+                biome_label="water_kefir",
+                min_reads=250_000,
+                request_delay=0.0,
+            )
+
+        self.assertEqual(attempts["esummary"], 2)
+        self.assertEqual(total, 1)
+        self.assertEqual([r["run_accession"] for r in runs], ["SRR26348135"])
 
 
 if __name__ == "__main__":
