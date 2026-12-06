@@ -106,7 +106,7 @@ class TestPlanSimulation(unittest.TestCase):
         plan_iss = compute_simulation_plan(recipe, TEST_LOCK, backend="insilicoseq")
         iss_script = render_insilicoseq_script(recipe, plan_iss, Path("out/iss_abundance.tsv"), "out/unit")
         self.assertIn("iss generate", iss_script)
-        self.assertIn("--fragment_length 1000", iss_script)
+        self.assertIn("--fragment-length 1000", iss_script)
 
         plan_br = compute_simulation_plan(recipe, TEST_LOCK, backend="badread")
         br_script = render_badread_script(recipe, plan_br, "out/unit.fastq.gz")
