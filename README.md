@@ -60,6 +60,23 @@ External bioinformatics tools can alternatively be loaded via cluster modules (s
 
 ---
 
+## Curated empirical recipes
+
+Six uncapped multi-kingdom profiles derived from pooled public shotgun metagenomes and metatranscriptomes (classified with Kraken2 `PlusPFP-16`, requiring at least 20% cross-run prevalence) are bundled under `recipes/curated/`, alongside compact hand-curated starter recipes under `recipes/examples/`:
+
+| Recipe | Molecule | Pooled runs | Taxa | Dominant taxa |
+|---|---|---:|---:|---|
+| `recipes/curated/wastewater_dna.yaml` | DNA | 9 | 5,180 | *Acidovorax temperans*, *Segatella copri*, *Sphaerotilus sulfidivorans* |
+| `recipes/curated/human_gut_dna.yaml` | DNA | 10 | 1,216 | *Bacteroides fragilis*, *Bacteroides uniformis*, *Phocaeicola vulgatus* |
+| `recipes/curated/water_kefir_dna.yaml` | DNA | 10 | 744 | *Saccharomyces cerevisiae*, *Lacticaseibacillus paracasei*, *Liquorilactobacillus hordei* |
+| `recipes/curated/seawater_rna.yaml` | RNA | 10 | 3,998 | *Candidatus Pelagibacter*, *Thalassiosira pseudonana*, *Micromonas commoda* |
+| `recipes/curated/soil_rna.yaml` | RNA | 10 | 4,783 | *Thauera*, *Oscillatoria nigro-viridis*, *Methylobacter* |
+| `recipes/curated/shellfish_rna.yaml` | RNA | 10 | 408 | *Crassostrea gigas* (host), *Henningerozyma blattae*, *Cryptomonas paramecium* |
+
+Users who prefer smaller benchmark communities can re-aggregate with `--top-n 50` (or subset any curated recipe) before running `biomesmith fetch`.
+
+---
+
 ## Quickstart
 
 ### Starting from a curated starter recipe
