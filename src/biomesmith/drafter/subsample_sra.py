@@ -104,10 +104,19 @@ def render_bash_script(
                 f'fastq-dump --split-3 --skip-technical -N {start_spot} -X {end_spot} '
                 f'-O "$TMP_DIR/b{b_idx:02d}" {acc}'
             )
-        # Concatenate all blocks per mate cleanly into gzipped FASTQs and clean temp slices.
-        lines.append(f'cat "$TMP_DIR"/b*/{acc}_1.fastq 2>/dev/null | gzip -c > "$OUT_DIR/{acc}_sub_1.fastq.gz" || true')
-        lines.append(f'cat "$TMP_DIR"/b*/{acc}_2.fastq 2>/dev/null | gzip -c > "$OUT_DIR/{acc}_sub_2.fastq.gz" || true')
-        lines.append(f'cat "$TMP_DIR"/b*/{acc}.fastq 2>/dev/null | gzip -c > "$OUT_DIR/{acc}_sub.fastq.gz" || true')
+        # Concatenate existing blocks per mate cleanly without creating empty 20-byte gzip files.
+        lines.append(
+            f'if compgen -G "$TMP_DIR/b*/{acc}_1.fastq" > /dev/null; then '
+            f'cat "$TMP_DIR"/b*/{acc}_1.fastq | gzip -c > "$OUT_DIR/{acc}_sub_1.fastq.gz"; fi'
+        )
+        lines.append(
+            f'if compgen -G "$TMP_DIR/b*/{acc}_2.fastq" > /dev/null; then '
+            f'cat "$TMP_DIR"/b*/{acc}_2.fastq | gzip -c > "$OUT_DIR/{acc}_sub_2.fastq.gz"; fi'
+        )
+        lines.append(
+            f'if compgen -G "$TMP_DIR/b*/{acc}.fastq" > /dev/null; then '
+            f'cat "$TMP_DIR"/b*/{acc}.fastq | gzip -c > "$OUT_DIR/{acc}_sub.fastq.gz"; fi'
+        )
         lines.append('rm -rf "$TMP_DIR"')
         lines.append("")
 

@@ -48,6 +48,7 @@ class TestStratifiedSubsampler(unittest.TestCase):
         script = render_bash_script(runs, reads_per_run=250_000, num_blocks=10, seed=42, out_dir="out")
         self.assertIn("set -euo pipefail", script)
         self.assertEqual(script.count("fastq-dump --split-3"), 10)
+        self.assertIn('compgen -G "$TMP_DIR/b*/ERR1101751_1.fastq"', script)
 
 
 if __name__ == "__main__":
