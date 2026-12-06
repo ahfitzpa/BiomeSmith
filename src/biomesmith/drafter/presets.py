@@ -101,4 +101,16 @@ BIOME_PRESETS: dict[str, BiomePreset] = {
         expected_kingdoms=("bacteria", "archaea", "viruses", "host_or_eukaryote"),
         matrix_notes="Bacteroidota/Bacillota dominated, Methanobrevibacter, gut bacteriophages and low (<5%) human host DNA.",
     ),
+    "fermented_food": BiomePreset(
+        key="fermented_food",
+        label="Fermented food and beverage matrix",
+        envo_id="ENVO:00002002",
+        mgnify_lineage="root:Engineered:Food production",
+        default_queries=(
+            '("fermented food" OR "kimchi" OR "kefir" OR "cheese" OR "sourdough") AND "shotgun metagenom*" AND "relative abundance"',
+            '("fermented food" OR "dairy" OR "fermentation") AND ("bacteriophage" OR "yeast" OR "fungi") AND "metagenom*"',
+        ),
+        expected_kingdoms=("bacteria", "fungi", "viruses", "host_or_eukaryote"),
+        matrix_notes="Lactic acid bacteria (Lactobacillus, Leuconostoc, Lactococcus), yeasts and fungi (Saccharomyces, Kluyveromyces), dairy or plant phages and substrate DNA.",
+    ),
 }

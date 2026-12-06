@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Recipe-driven ground-truth biome and metagenomic sample simulator</strong><br />
-  <em>Version <code>0.1.0</code> (Python pipeline with 25 offline unit tests)</em>
+  <em>Version <code>0.1.0</code> (unified CLI with 29 offline unit tests)</em>
 </p>
 
 ---
@@ -44,8 +44,9 @@ python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-# Verify installation (25 offline unit tests, no network access required)
+# Verify installation (29 offline unit tests, no network access required)
 PYTHONPATH=src python -m unittest discover -s tests -v
+biomesmith --help
 ```
 
 External bioinformatics tools (`sra-tools`, `kraken2`, `bracken`, `mmseqs2`, `InSilicoSeq` and `badread`) are installed separately via `conda`, `mamba` or cluster modules (see Dependencies and compute).
@@ -65,20 +66,20 @@ biomesmith validate recipes/examples/wastewater_influent.yaml
 
 # 2. Resolve and fetch NCBI genomes into a reproducible lockfile
 #    Pass --resolve-only for a dry run, or --max-genome-mb 50 / --local-override on local machines
-PYTHONPATH=src python -m biomesmith.engine.fetch_genomes \
+biomesmith fetch \
   --recipe recipes/examples/wastewater_influent.yaml \
   --genomes-dir genomes \
   --lock-out data/wastewater.lock.json \
   --resolve-only
 
 # 3. Write the ground-truth manifest and simulator scripts
-PYTHONPATH=src python -m biomesmith.engine.plan_simulation \
+biomesmith plan \
   --recipe recipes/examples/wastewater_influent.yaml \
   --lock data/wastewater.lock.json \
   --backend insilicoseq \
   --out-dir data/sim_wastewater_illumina
 
-PYTHONPATH=src python -m biomesmith.engine.plan_simulation \
+biomesmith plan \
   --recipe recipes/examples/wastewater_influent.yaml \
   --lock data/wastewater.lock.json \
   --backend badread \
@@ -89,24 +90,24 @@ PYTHONPATH=src python -m biomesmith.engine.plan_simulation \
 
 ```bash
 # 1. Identify DNA (or RNA) classic wastewater runs (excludes 16S/amplicon and industrial sub-biomes)
-PYTHONPATH=src python -m biomesmith.drafter.mgnify \
+biomesmith discover \
   --biome wastewater --molecule dna \
   --exclude-subbiome "Industrial wastewater,Activated Sludge,Nutrient removal" \
   --limit 10 --runs-out data/wastewater_dna_runs.tsv
 
 # 2. Generate a stratified random block subsampling script (10 runs x 250k reads = 2.5M pooled reads)
-PYTHONPATH=src python -m biomesmith.drafter.subsample_sra \
+biomesmith subsample \
   --runs-tsv data/wastewater_dna_runs.tsv \
   --max-runs 10 --reads-per-run 250000 --blocks 10 --seed 42 \
   --script-out data/subsample_wastewater_dna.sh
 
 # 3. Execute subsample_wastewater_dna.sh and Kraken2 or MMseqs2 on Linux/HPC, then parse each report
-PYTHONPATH=src python -m biomesmith.drafter.parse_reports \
+biomesmith parse-report \
   --report data/ERR1101751.kreport --sample-id ERR1101751 \
   --molecule dna --rank S --out data/reports/ERR1101751.tsv
 
 # 4. Pool parsed reports into a validated recipe.yaml with optional rare-tail and pathogen spike-in
-PYTHONPATH=src python -m biomesmith.drafter.aggregate_reports \
+biomesmith aggregate \
   --reports data/reports/*.tsv --biome wastewater --molecule dna \
   --top-n 30 --rare-tail-taxa 20 --rare-tail-fraction 0.05 \
   --spike-in "Norovirus GII:122929:viruses:ssRNA+:0.0001" \
@@ -117,14 +118,14 @@ PYTHONPATH=src python -m biomesmith.drafter.aggregate_reports \
 
 ## Input and output notes
 
-| Stage | Module | Primary inputs | Primary outputs |
+| Stage | CLI subcommand | Primary inputs | Primary outputs |
 |---|---|---|---|
-| Discovery | `drafter/mgnify.py` | `--biome`, `--molecule dna\|rna`, `--exclude-subbiome` | `*_runs.tsv` (`study_accession`, `run_accession`, `read_count`, `library_strategy`) |
-| Subsampling | `drafter/subsample_sra.py` | `*_runs.tsv`, `--max-runs`, `--reads-per-run`, `--blocks`, `--seed` | Portable Linux/HPC shell script calling `fastq-dump -N/-X` |
-| Report parsing | `drafter/parse_reports.py` | Kraken2 `--report`, MMseqs2 `*_report` or Bracken `-o` TSV with `--molecule` | Nine-column TSV (`sample_id`, `kingdom`, `taxid`, `clade_reads`, `relative_abundance`) |
-| Aggregation | `drafter/aggregate_reports.py` | Multiple parsed report TSVs with optional `--rare-tail-*` and `--spike-in` | Schema-validated `recipe.yaml` |
-| Genome retrieval | `engine/fetch_genomes.py` | `recipe.yaml` with optional `--local-override TAXID=/path/to/ref.fa` | Cached `genomes/*.fna` and `recipe.lock.json` (`genome_length_bp`, `gc_fraction`, `sha256`) |
-| Simulation planning | `engine/plan_simulation.py` | `recipe.yaml`, `recipe.lock.json` and `--backend insilicoseq\|badread` | `simulation_plan.tsv`, `iss_abundance.tsv` and runner `.sh` scripts |
+| Discovery | `biomesmith discover` | `--biome`, `--molecule dna\|rna`, `--exclude-subbiome` | `*_runs.tsv` (`study_accession`, `run_accession`, `read_count`, `library_strategy`) |
+| Subsampling | `biomesmith subsample` | `*_runs.tsv`, `--max-runs`, `--reads-per-run`, `--blocks`, `--seed` | Portable Linux/HPC shell script calling `fastq-dump -N/-X` |
+| Report parsing | `biomesmith parse-report` | Kraken2 `--report`, MMseqs2 `*_report` or Bracken `-o` TSV with `--molecule` | Nine-column TSV (`sample_id`, `kingdom`, `taxid`, `clade_reads`, `relative_abundance`) |
+| Aggregation | `biomesmith aggregate` | Multiple parsed report TSVs with optional `--rare-tail-*` and `--spike-in` | Schema-validated `recipe.yaml` |
+| Genome retrieval | `biomesmith fetch` | `recipe.yaml` with optional `--local-override TAXID=/path/to/ref.fa` | Cached `genomes/*.fna` and `recipe.lock.json` (`genome_length_bp`, `gc_fraction`, `sha256`) |
+| Simulation planning | `biomesmith plan` | `recipe.yaml`, `recipe.lock.json` and `--backend insilicoseq\|badread` | `simulation_plan.tsv`, `iss_abundance.tsv` and runner `.sh` scripts |
 
 Additional conventions:
 - Abundance calculations use `read_fraction` mode only, in line with read-based Kraken2 and MMseqs2 outputs.
@@ -160,8 +161,9 @@ Only tools required for the stages being executed need to be installed:
 |---|---|
 | Strict separation of DNA (`metagenomic`/`WGS`) and RNA (`metatranscriptomic`/`RNA-Seq`) runs | 16S, 18S and ITS amplicon workflows (excluded from biome drafting) |
 | Multi-kingdom tracking across bacteria, archaea, viruses, fungi and host/eukaryotes | Molar or genome-copy abundance input mode (`read_fraction` only in `v0.1.0`) |
-| Ingestion of Kraken2, MMseqs2 (`*_report`) and Bracken outputs | Unified CLI subcommands wrapping all six pipeline modules |
-| Built-in biome presets (`wastewater`, `shellfish`, `river`, `lake`, `seawater`, `soil` and `human_gut`) | Europe PMC open-access literature drafter for host and matrix priors (`docs/architecture_nlp_drafter.md`) |
+| Ingestion of Kraken2, MMseqs2 (`*_report`) and Bracken outputs | Europe PMC open-access literature drafter for host and matrix priors (`docs/architecture_nlp_drafter.md`) |
+| Unified `biomesmith` CLI covering all pipeline stages (`discover`, `subsample`, `parse-report`, `aggregate`, `fetch`, `plan`, `validate`) | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
+| Built-in biome presets (`wastewater`, `shellfish`, `river`, `lake`, `seawater`, `soil`, `human_gut` and `fermented_food`) | Pre-computed curated empirical biome packs generated from HPC Kraken2 runs |
 | InSilicoSeq (Illumina) and Badread (ONT) runner generation | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
 | Molecule filtering, host depletion, Zipfian rare-tail allocation and pathogen spike-ins | NCBI SRA STAT cloud SQL backend; targeted *in silico* PCR simulation (implemented separately in [MockPCR](https://github.com/ahfitzpa/mockpcr)) |
 
