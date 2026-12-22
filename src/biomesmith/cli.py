@@ -7,7 +7,7 @@ import typer
 
 from biomesmith.drafter import aggregate_reports, mgnify, parse_reports, subsample_sra
 from biomesmith.drafter.presets import BIOME_PRESETS
-from biomesmith.engine import fetch_genomes, plan_simulation
+from biomesmith.engine import fetch_genomes, icarust, plan_simulation
 from biomesmith.schema import load_recipe
 
 PASSTHROUGH_CTX = {
@@ -84,8 +84,14 @@ def fetch(ctx: typer.Context) -> None:
 
 @app.command(context_settings=PASSTHROUGH_CTX)
 def plan(ctx: typer.Context) -> None:
-    """Write ground-truth simulation_plan.tsv and InSilicoSeq or Badread runner scripts."""
+    """Write ground-truth simulation_plan.tsv and InSilicoSeq, Badread or Icarust files."""
     plan_simulation.main(ctx.args or ["--help"])
+
+
+@app.command("icarust", context_settings=PASSTHROUGH_CTX)
+def icarust_cmd(ctx: typer.Context) -> None:
+    """Convert simulation_plan.tsv and reference FASTAs into an Icarust TOML profile for Readfish."""
+    icarust.main(ctx.args or ["--help"])
 
 
 if __name__ == "__main__":

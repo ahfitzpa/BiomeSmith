@@ -18,6 +18,7 @@ import csv
 import json
 from pathlib import Path
 
+from biomesmith.engine.icarust import render_icarust_script, render_icarust_toml
 from biomesmith.schema import BiomeRecipe, load_recipe
 
 PLAN_FIELDS = (
@@ -64,8 +65,10 @@ def compute_contig_lengths(fasta_path: Path) -> list[tuple[str, int]]:
 
 def compute_simulation_plan(recipe: BiomeRecipe, lock: dict, backend: str) -> list[dict]:
     """Apply wet-lab molecule/host-depletion filters and compute per-taxon read & base budgets."""
-    if backend not in ("insilicoseq", "badread"):
-        raise ValueError(f"Unsupported backend '{backend}'. Choose 'insilicoseq' or 'badread'.")
+    if backend not in ("insilicoseq", "badread", "icarust"):
+        raise ValueError(
+            f"Unsupported backend '{backend}'. Choose 'insilicoseq', 'badread' or 'icarust'."
+        )
 
     lock_by_taxid = {int(item["taxid"]): item for item in lock.get("taxa", [])}
     depletion = recipe.library_prep.host_depletion_efficiency
@@ -101,7 +104,7 @@ def compute_simulation_plan(recipe: BiomeRecipe, lock: dict, backend: str) -> li
         target_reads_i = round(total_reads * eff_frac)
         genome_bp = int(locked.get("genome_length_bp") or locked.get("estimated_length_bp") or 0)
 
-        if backend == "badread":
+        if backend in ("badread", "icarust"):
             # A long-read simulator cannot generate reads longer than the template genome itself.
             eff_read_len = min(mean_len, genome_bp) if genome_bp > 0 else mean_len
         else:
@@ -241,15 +244,15 @@ def write_plan_tsv(plan_rows: list[dict], output_path: Path) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build ground-truth simulation manifest and InSilicoSeq/Badread runner scripts."
+        description="Build ground-truth simulation manifest and InSilicoSeq, Badread or Icarust runner files."
     )
     parser.add_argument("--recipe", type=Path, required=True, help="Validated BiomeRecipe YAML.")
     parser.add_argument("--lock", type=Path, required=True, help="Lockfile JSON from fetch_genomes.py.")
     parser.add_argument(
         "--backend",
-        choices=("insilicoseq", "badread"),
+        choices=("insilicoseq", "badread", "icarust"),
         default=None,
-        help="Override simulation.backend from recipe (insilicoseq or badread).",
+        help="Override simulation.backend from recipe (insilicoseq, badread or icarust).",
     )
     parser.add_argument("--out-dir", type=Path, required=True, help="Directory for plan & scripts.")
     return parser.parse_args(argv)
@@ -279,6 +282,19 @@ def main(argv: list[str] | None = None) -> None:
         script_text = render_insilicoseq_script(
             recipe, plan_rows, abund_path, str((args.out_dir / recipe.metadata.name).as_posix())
         )
+        script_path.write_text(script_text, encoding="utf-8", newline="\n")
+    elif backend == "icarust":
+        profile_path = args.out_dir / "icarust_profile.toml"
+        toml_text, selected = render_icarust_toml(
+            plan_rows,
+            output_path=args.out_dir / "icarust_output",
+            sample_name=recipe.metadata.name,
+            mean_read_length=recipe.library_prep.fragmentation.mean_bp,
+            seed=recipe.simulation.seed,
+        )
+        profile_path.write_text(toml_text, encoding="utf-8", newline="\n")
+        script_path = args.out_dir / "run_icarust.sh"
+        script_text = render_icarust_script(profile_path, selected_rows=selected)
         script_path.write_text(script_text, encoding="utf-8", newline="\n")
     else:
         script_path = args.out_dir / "run_badread.sh"

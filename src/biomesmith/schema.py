@@ -21,7 +21,7 @@ AssayType = Literal[
 TaxonRole = Literal["baseline", "indicator", "target_pathogen", "host_background", "spike_in"]
 GenomePolicy = Literal["reference_or_representative", "specific_accession", "random_genus_species"]
 PlatformType = Literal["illumina", "ont_dna", "ont_drs"]
-BackendType = Literal["insilicoseq", "badread", "pbsim3", "squigulator"]
+BackendType = Literal["insilicoseq", "badread", "icarust", "pbsim3", "squigulator"]
 AmplificationMethod = Literal["none", "pcr", "sispa", "mda", "tiling_amplicon"]
 
 

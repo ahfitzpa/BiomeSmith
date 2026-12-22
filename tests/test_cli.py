@@ -28,6 +28,7 @@ class TestUnifiedCli(unittest.TestCase):
             "aggregate",
             "fetch",
             "plan",
+            "icarust",
         ):
             self.assertIn(cmd, result.stdout)
 

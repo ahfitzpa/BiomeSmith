@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Recipe-driven ground-truth biome and metagenomic sample simulator</strong><br />
-  <em>Version <code>0.1.0</code> (unified CLI with 36 offline unit tests)</em>
+  <em>Version <code>0.1.0</code> (unified CLI with 42 offline unit tests)</em>
 </p>
 
 ---
@@ -17,17 +17,17 @@ Validation of new sequencing workflows and bioinformatic pipelines requires grou
 
 BiomeSmith standardises the construction of biome-specific synthetic communities from public metagenomic and metatranscriptomic data. A user selects a target environment (such as municipal wastewater, river water, coastal seawater, shellfish digestive tissue, soil or human gut) and specifies the nucleic acid type (`dna` or `rna`, excluding 16S and amplicon libraries). BiomeSmith queries EMBL-EBI MGnify and ENA to identify suitable runs, generates a stratified random block subsampling plan across multiple independent studies (10 runs of 250,000 reads each, giving 2.5 million pooled reads) and ingests whole-read taxonomic reports from Kraken2 v2.1.x (with multi-kingdom databases such as `PlusPFP`), Bracken or MMseqs2. These profiles are aggregated into a validated `recipe.yaml` file with optional rare-tail weighting and controlled pathogen spike-ins.
 
-Once a recipe is finalised, BiomeSmith resolves and downloads reference genomes from NCBI Datasets and RefSeq into a local lockfile (`recipe.lock.json`), applies molecule filtering and host depletion, writes a ground-truth manifest (`simulation_plan.tsv`) and formats the abundance tables and execution scripts required by downstream read simulators (InSilicoSeq for Illumina and Badread for Oxford Nanopore). This workflow reduces the logistical burden of sourcing reference assemblies and preparing taxonomic abundance profiles across niche biomes, providing a reproducible foundation for method benchmarking.
+Once a recipe is finalised, BiomeSmith resolves and downloads reference genomes from NCBI Datasets and RefSeq into a local lockfile (`recipe.lock.json`), applies molecule filtering and host depletion, writes a ground-truth manifest (`simulation_plan.tsv`) and formats the abundance tables, TOML profiles and execution scripts required by downstream read simulators (InSilicoSeq for Illumina, Badread for Oxford Nanopore and Icarust for real-time R10.4.1 Readfish adaptive sampling). This workflow reduces the logistical burden of sourcing reference assemblies and preparing taxonomic abundance profiles across niche biomes, providing a reproducible foundation for method benchmarking.
 
 ```mermaid
 flowchart LR
-    A["1. Biome + DNA/RNA\n(MGnify v2 + ENA)"] --> B["2. Stratified Subsampler\n(10 runs x 250k blocks)"]
+    A["1. Biome + DNA/RNA\n(MGnify v2 + ENA / SRA)"] --> B["2. Stratified Subsampler\n(10 runs x 250k blocks)"]
     B --> C["3. External Classifier\n(Kraken2 PlusPFP / MMseqs2)"]
-    C --> D["4. Multi-Run Aggregator\n(median/IQR + rare tail + spike-ins)"]
+    C --> D["4. Multi-Run Aggregator\n(pooled mean + rare tail + spike-ins)"]
     D --> R["recipe.yaml"]
     R --> E["5. NCBI Genome Fetcher\n(-> recipe.lock.json)"]
     E --> F["6. Simulation Planner\n(-> simulation_plan.tsv)"]
-    F --> G["7. External Simulators\nInSilicoSeq | Badread"]
+    F --> G["7. External Simulators\nInSilicoSeq | Badread | Icarust"]
 ```
 
 ---
@@ -44,7 +44,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-# Verify installation (36 offline unit tests, no network access required)
+# Verify installation (42 offline unit tests, no network access required)
 PYTHONPATH=src python -m unittest discover -s tests -v
 biomesmith --help
 ```
@@ -108,6 +108,19 @@ biomesmith plan \
   --lock data/wastewater.lock.json \
   --backend badread \
   --out-dir data/sim_wastewater_ont
+
+# 4. Generate an R10.4.1 Icarust TOML profile for real-time Readfish adaptive sampling
+#    Either directly via --backend icarust, or from any existing simulation_plan.tsv:
+biomesmith plan \
+  --recipe recipes/examples/wastewater_influent.yaml \
+  --lock data/wastewater.lock.json \
+  --backend icarust \
+  --out-dir data/sim_wastewater_icarust
+
+biomesmith icarust \
+  --plan data/sim_wastewater_ont/simulation_plan.tsv \
+  --out-dir data/sim_wastewater_icarust \
+  --pore-type R10 --mean-read-length 4000 --position MS00001 --resolve-paths
 ```
 
 ### Drafting an empirical biome from MGnify and Kraken2 or MMseqs2
@@ -149,7 +162,8 @@ biomesmith aggregate \
 | Report parsing | `biomesmith parse-report` | Kraken2 `--report`, MMseqs2 `*_report` or Bracken `-o` TSV with `--molecule` | Nine-column TSV (`sample_id`, `kingdom`, `taxid`, `clade_reads`, `relative_abundance`) |
 | Aggregation | `biomesmith aggregate` | Multiple parsed report TSVs with optional `--rare-tail-*` and `--spike-in` | Schema-validated `recipe.yaml` |
 | Genome retrieval | `biomesmith fetch` | `recipe.yaml` with optional `--local-override TAXID=/path/to/ref.fa` | Cached `genomes/*.fna` and `recipe.lock.json` (`genome_length_bp`, `gc_fraction`, `sha256`) |
-| Simulation planning | `biomesmith plan` | `recipe.yaml`, `recipe.lock.json` and `--backend insilicoseq\|badread` | `simulation_plan.tsv`, `iss_abundance.tsv` and runner `.sh` scripts |
+| Simulation planning | `biomesmith plan` | `recipe.yaml`, `recipe.lock.json` and `--backend insilicoseq\|badread\|icarust` | `simulation_plan.tsv`, `iss_abundance.tsv`, `icarust_profile.toml` and runner `.sh` scripts |
+| Readfish adapter | `biomesmith icarust` | `simulation_plan.tsv` and cached `genomes/*.fna` with `--pore-type R10\|R9` | `icarust_profile.toml` (`[[sample]]` integer weights) and `run_icarust.sh` |
 
 Additional conventions:
 - Abundance calculations use `read_fraction` mode only, in line with read-based Kraken2 and MMseqs2 outputs.
@@ -175,6 +189,7 @@ Only tools required for the stages being executed need to be installed:
 | MMseqs2 (`easy-taxonomy`) | Protein-level classification | 32–128 GB | 50–150 GB (UniRef50/90) | Slower than Kraken2, with higher sensitivity for divergent RNA viruses |
 | InSilicoSeq (`iss`) | Illumina paired-end simulation | 4–16 GB | ~1–5 GB per 1M read pairs | Supports `novaseq`, `hiseq` and `miseq` profiles |
 | Badread | ONT DNA/cDNA simulation | 4–16 GB | ~1–10 GB per run | Models R10.4.1 error profiles, Q-scores and ONT chimeras |
+| Icarust (`LooseLab/Icarust`) | Real-time ONT Readfish adaptive sampling | 8–32 GB | ~1–20 GB per run (POD5/FAST5) | Accepts `genomes/*.fna` directly with `pore_type = "R10"` for R10.4.1 DNA/cDNA |
 | Reference assemblies | `fetch_genomes.py` | < 100 MB (streamed) | 5–50 MB per microbe; 0.6–3.1 GB per eukaryotic host | Use `--local-override 9606=/path/to/GRCh38.fa` on shared clusters to reuse host assemblies |
 
 ---
@@ -186,9 +201,9 @@ Only tools required for the stages being executed need to be installed:
 | Strict separation of DNA (`metagenomic`/`WGS`) and RNA (`metatranscriptomic`/`RNA-Seq`) runs | 16S, 18S and ITS amplicon workflows (excluded from biome drafting) |
 | Multi-kingdom tracking across bacteria, archaea, viruses, fungi and host/eukaryotes | Molar or genome-copy abundance input mode (`read_fraction` only in `v0.1.0`) |
 | Ingestion of Kraken2, MMseqs2 (`*_report`) and Bracken outputs | Europe PMC open-access literature drafter for host and matrix priors (`docs/architecture_nlp_drafter.md`) |
-| Unified `biomesmith` CLI covering all pipeline stages (`discover`, `subsample`, `parse-report`, `aggregate`, `fetch`, `plan`, `validate`) | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
-| Built-in biome presets (`wastewater`, `shellfish`, `river`, `lake`, `seawater`, `soil`, `human_gut`, `milk_kefir` and `water_kefir`) | Pre-computed curated empirical biome packs generated from HPC Kraken2 runs |
-| InSilicoSeq (Illumina) and Badread (ONT) runner generation | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
+| Unified `biomesmith` CLI covering all pipeline stages (`discover`, `subsample`, `parse-report`, `aggregate`, `fetch`, `plan`, `icarust`, `validate`) | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
+| Built-in biome presets (`wastewater`, `shellfish`, `river`, `lake`, `seawater`, `soil`, `human_gut`, `milk_kefir` and `water_kefir`) and six curated empirical recipes | Additional curated empirical packs (such as river, lake and milk kefir) |
+| InSilicoSeq (Illumina), Badread (ONT) and Icarust (real-time R10.4.1 Readfish) runner generation | ART (`art_illumina`) and Squigulator (ONT direct RNA `rna004`) adapters |
 | Molecule filtering, host depletion, Zipfian rare-tail allocation and pathogen spike-ins | NCBI SRA STAT cloud SQL backend; targeted *in silico* PCR simulation (implemented separately in [MockPCR](https://github.com/ahfitzpa/mockpcr)) |
 
 ---
